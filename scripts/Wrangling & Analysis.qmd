@@ -1104,6 +1104,10 @@ library(climateR)
 library(sf)
 library(terra)
 library(dplyr)
+citation("AOI")
+citation("climateR")
+citation("sf")
+citation("terra")
 
 # Define your five points
 sites <- data.frame(
@@ -1871,202 +1875,201 @@ repro_grass <- repro_fill_hi_n_narm %>%
 
 mxrxc <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating*cwd_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr_c <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + cwd_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r_c <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + cwd_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr2_c <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + cwd_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r2_c <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + cwd_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 m_r <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 mxr2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_grass)
 
 m_r2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_grass)
 
 mxc <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*cwd_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 m_c <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + cwd_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
            REML = FALSE,
               data = repro_grass)
 
 mxrxa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating*ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ai_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 m_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 mxrxp <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating*pp_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + pp_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + pp_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr2_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + pp_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r2_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + pp_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxp <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*pp_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 m_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + pp_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_grass)
 
 mxrxpd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating*pp_dif_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr_pd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + pp_dif_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r_pd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + pp_dif_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxr2_pd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + pp_dif_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 m_r2_pd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + pp_dif_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_grass)
 
 mxpd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*pp_dif_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_grass)
 
 m_pd <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + pp_dif_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_grass)
-
 
 ICtab(mxrxc
       , mxr_c
@@ -2101,6 +2104,8 @@ ICtab(mxrxc
       , mxpd
       , m_pd)
 
+# aridity index is best climate predictor
+
 # For the supp
 ICtab(mV
       , mxr
@@ -2115,10 +2120,27 @@ ICtab(mV
       , mxa
       , m_a)
 
-# Winners are m_a, mxr2_a
-# Runner up is m_r2_a, and m_c
+# Winners are mxr2_a, m_a, m_r2_a, mxa all within 2 AIC of each other
+
+library(MuMIn)
+
+# Collect your top models in a list
+top_models <- list(mxr2_a, m_a, m_r2_a, mxa)
+
+# AIC weights
+aictab <- model.sel(mxr2_a, m_a, m_r2_a, mxa)
+print(aictab)   # shows weight, cumulative weight, evidence ratios
+
+# Model averaging across the top set
+avg <- model.avg(aictab)
+summary(avg)    # full vs. conditional averaged coefficients + CIs
+
+?model.avg
 
 lrtest(mV,m_a)
+lrtest(mV, m_r2)
+lrtest(m_r2, mxr2)
+lrtest(m_a,m_r2_a)
 lrtest(m_a,mxr2_a)
 
 # for estimates now
@@ -2170,7 +2192,7 @@ testOutliers(sim_res)        # outlier detection
 plotResiduals(sim_res, repro_grass$Veg_Mass_ln)
 plotResiduals(sim_res, repro_grass$ai_sc)
 
-
+summary(m_a)
 # m_a wins
 slopes <- emtrends(m_a, ~ ai_sc, var = "Veg_Mass_ln")
 intercepts <- emmeans(m_a, ~ ai_sc,
@@ -2303,146 +2325,146 @@ repro_forb <- repro_fill_hi_n_narm %>%
 
 mxg2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Growth_2 + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 m_g2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Growth_2 + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 
 mxg2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Growth_2 + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE, 
              data = repro_forb)
 
 m_g2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Growth_2 +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_forb)
 
 m_g2_n <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Growth_2 + Native_Status +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxg2_n <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Growth_2 + Native_Status +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 m_g2xn <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Growth_2*Native_Status +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxn_g2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Native_Status + Growth_2 +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxg2xn <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Native_Status*Growth_2 +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxn_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Native_Status + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 m_n_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Native_Status + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxn <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Native_Status + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_forb)
 
 m_n <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Native_Status +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_forb)
 
 mxr_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 m_r_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxr2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 m_r2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + ai_sc +
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
               REML = FALSE,
               data = repro_forb)
 
 mxr <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_forb)
 
 m_r <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_forb)
 
 mxr2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_forb)
 
 m_r2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
              REML = FALSE,
               data = repro_forb)
 
 mxa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ai_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_forb)
 
 m_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
             REML = FALSE,
               data = repro_forb)
 
 mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + 
               (1 | Scientific_Name) +
-              (1 | Shelter),
+              (1 | Plot),
            REML = FALSE,
               data = repro_forb)
 
@@ -2471,7 +2493,17 @@ ICtab(mxg2_a
       , m_a,
       mV)
 
-# Winners are mV, m_g2, mxa
+# Winners are mV, m_g2, mxa, m_a, mxn, m_n
+# Collect your top models in a list
+top_models <- list(mV, m_g2, mxa, m_a, mxn, m_n)
+
+# AIC weights
+aictab <- model.sel(mV, m_g2, mxa, m_a, mxn, m_n)
+print(aictab)   # shows weight, cumulative weight, evidence ratios
+
+# Model averaging across the top set
+avg <- model.avg(aictab)
+summary(avg)    # full vs. conditional averaged coefficients + CIs
 
 lrtest(mV,m_g2)
 lrtest(mV,mxa)
@@ -5128,164 +5160,17 @@ ICtab(
   , mx3
 )
 
-# ln(R) ~ ln(V) + habit
-m_g <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Growth_Habit +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-            REML = FALSE,
-              data = analysis_df_plus)
-
-m_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-             REML = FALSE,
-              data = analysis_df_plus)
-
-# ln(R) ~ ln(V) + habit + ln(V):habit
-mxg <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Growth_Habit +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-            REML = FALSE,
-              data = analysis_df_plus)
-
-mxa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ai_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-             REML = FALSE,
-              data = analysis_df_plus)
-
-mxa_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ai_sc + PC3 +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-mx3_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC3 + ai_sc + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-m_3_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 + ai_sc + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-m_3xa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3*ai_sc + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-mxg_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Growth_Habit + PC3 +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-mx3_g <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC3 + Growth_Habit + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-m_3_g <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC3 + Growth_Habit + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-m_3xg <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3*Growth_Habit + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-m_3xg_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3*Growth_Habit + ai_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-m_3xa_g <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3*ai_sc + Growth_Habit +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = FALSE,
-              data = analysis_df_plus)
-
-ICtab(
-  mV
-  , m_3
-  , m_g
-  , m_a
-  , mx3
-  , mxg
-  , mxa
-  , mxa_3
-  , mx3_a
-  , m_3_a
-  , m_3xa
-  , mxg_3
-  , mx3_g
-  , m_3_g
-  , m_3xg
-  , m_3xg_a
-  , m_3xa_g
-)
-
-mxg_reml <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Growth_Habit +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-            REML = TRUE,
-              data = analysis_df_plus)
-VarCorr(mxg_reml)
-
-ggplot(analysis_df_plus, aes(x=PC3, fill=Growth_Habit)) + geom_density(alpha=0.5)
-
-cor.test(analysis_df_plus$PC3, analysis_df_plus$Growth_Habit)
-
-summary(lm(PC3 ~ Growth_Habit, data = analysis_df_plus))
-
-m_3xg_a_REML <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3*Growth_Habit + ai_sc +
+m_3_reml <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 + 
               (1 | Scientific_Name) +
               (1 | Plot),
               REML = TRUE,
               data = analysis_df_plus)
-library(car)
-vif(m_3xg_a_REML)
 
-m_3xg_REML <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3*Growth_Habit +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = TRUE,
-              data = analysis_df_plus)
-library(car)
-vif(m_3xg_REML)
-
-library(lmerTest)
-
-# Convert your existing model (no need to refit from scratch)
-m_3xg_test <- as_lmerModLmerTest(m_3xg_REML)
-summary(m_3xg_test)
-
-m_3_a_REML <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 + ai_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = TRUE,
-              data = analysis_df_plus)
-library(car)
-vif(m_3_a_REML)
-
-library(lmerTest)
-
-# Convert your existing model (no need to refit from scratch)
-m_3_a_test <- as_lmerModLmerTest(m_3_a_REML)
-summary(m_3_a_test)
+summary(m_3_reml)
 
 # Check assumptions
-sim_res <- simulateResiduals(m_3xg_REML)
-plot(m_3xg_REML)
+sim_res <- simulateResiduals(m_3_reml)
+plot(m_3_reml)
 
 testDispersion(sim_res)
 # good on dispersion, p-value high
@@ -5295,26 +5180,26 @@ testUniformity(sim_res)
 # Poor on normality but data is robust, as good as it gets
 
 # Check for funnel shape (bad), we want constant variance
-plot(fitted(m_3xg_REML), resid(m_3xg_REML))
+plot(fitted(m_3_reml), resid(m_3_reml))
 abline(h = 0)
 # good
 
 # check for dramatic S-shape (bad)
-qqnorm(resid(m_3xg_REML))
-qqline(resid(m_3xg_REML))
+qqnorm(resid(m_3_reml))
+qqline(resid(m_3_reml))
 # for the most part hugs the line but is a bit skewy
 
-hist(resid(m_3xg_REML), breaks = 30)      # see the shape
-plot(m_3xg_REML)                           # residuals vs fitted — look for patterns
+hist(resid(m_3_reml), breaks = 30)      # see the shape
+plot(m_3_reml)                           # residuals vs fitted — look for patterns
 
-lattice::qqmath(ranef(m_3xg_REML, condVar = TRUE))
+lattice::qqmath(ranef(m_3_reml, condVar = TRUE))
 
 # not sure what this does
-plot(m_3xg_REML)
+plot(m_3_reml)
 
 library(DHARMa)
 
-sim_res <- simulateResiduals(fittedModel = m_3xg_REML, plot = TRUE)
+sim_res <- simulateResiduals(fittedModel = m_3_reml, plot = TRUE)
 
 # Individual diagnostic tests
 testUniformity(sim_res)      # overall uniformity (like normality)
@@ -5323,108 +5208,198 @@ testOutliers(sim_res)        # outlier detection
 
 # Residuals vs each predictor (important!)
 plotResiduals(sim_res, analysis_df_plus$Veg_Mass_ln)
-plotResiduals(sim_res, analysis_df_plus$Growth_Habit)
 plotResiduals(sim_res, analysis_df_plus$PC3)
-
-leveneTest(resid(m_3xg_REML) ~ analysis_df_plus$Growth_Habit)
-
-# Check if a quadratic term helps for continuous predictors
-m_3xg_quad <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + I(Veg_Mass_ln^2) + 
-                     PC3*Growth_Habit +
-                     (1|Scientific_Name) + (1|Plot),
-                   REML = TRUE, data = analysis_df_plus)
-
-# Compare residual plots
-sim_res_quad <- simulateResiduals(m_3xg_quad)
-plotResiduals(sim_res_quad, analysis_df_plus$Veg_Mass_ln)
-
-
-analysis_df_plus |> 
-  distinct(Scientific_Name, Population) |>  # or however population is coded
-  nrow()
-
-sp_pop_summary <- analysis_df_plus |>
-  group_by(Scientific_Name, Population) |>
-  summarise(PC3 = first(PC3), ai_sc = first(ai_sc), 
-            Growth_Habit = first(Growth_Habit), .groups = "drop")
-
-cor(sp_pop_summary$PC3, sp_pop_summary$ai_sc)
-
-sp_pop_summary <- analysis_df_plus |>
-  group_by(Scientific_Name, Population) |>  # adjust Population column name as needed
-  summarise(PC3 = first(PC3), 
-            Growth_Habit = first(Growth_Habit), 
-            .groups = "drop")
-
-# Point-biserial correlation (equivalent to Pearson with a binary variable)
-cor(sp_pop_summary$PC3, as.numeric(as.factor(sp_pop_summary$Growth_Habit)))
-
-# Or a t-test, which gives you more interpretable output
-t.test(PC3 ~ Growth_Habit, data = sp_pop_summary)
-
-# Visualize it
-ggplot(sp_pop_summary, aes(x = Growth_Habit, y = PC3)) +
-  geom_boxplot() +
-  geom_jitter(width = 0.1)
-
-
-library(ggplot2)
-
-ggplot(analysis_df_plus, aes(spei_c, PC3)) +
-  geom_point(size = 2, alpha = 0.7) +
-  geom_smooth(method = "lm", se = TRUE) +
-  theme_classic()
-
-library(lme4)
-
-m_PC3 <- lmer(
-  total_fl_mass_ln ~ Veg_Mass_ln + PC3 + (1|Scientific_Name) + (1|Shelter),
-  data = analysis_df_plus
-)
-
-m_arid <- lmer(
-  total_fl_mass_ln ~ Veg_Mass_ln + spei_c + (1|Scientific_Name) + (1|Shelter),
-  data = analysis_df_plus
-)
-
-m_both <- lmer(
-  total_fl_mass_ln ~ Veg_Mass_ln + spei_c + PC3 + (1|Scientific_Name) + (1|Shelter),
-  data = analysis_df_plus
-)
-
-install.packages("AICcmodavg")
-library(AICcmodavg)
-
-aictab(
-  list(m_PC3, m_arid, m_both),
-  modnames = c("PC3", "Aridity", "PC3+Aridity")
-)
-ICtab(m_PC3, m_arid, m_both)
-
-summary(m_both)
-
-library(performance)
-
-check_collinearity(m_both)
-vif(m_both)
-
-ggplot(analysis_df_plus,
-       aes(Veg_Mass_ln, total_fl_mass_ln, color = spei_c)) +
-  geom_point(alpha = 0.6) +
-  geom_smooth(method = "lm", se = FALSE) +
-  scale_color_viridis_c() +
-  theme_classic()
 
 ```
 
-Make a graph of predicted values one panel is PC3 lines and the other is SPEI.
+Testing whether categorical or climate variables are confounding
+```{r}
+library(tidyverse)
+library(lme4)
+library(lmerTest)   # p-values for lmer via Satterthwaite df
+library(MuMIn) 
+#install.packages("partR2") # r.squaredGLMM()
+library(partR2)     # variance partitioning for mixed models
+library(car)        # Type III ANOVA
+
+# ── Baseline model ─────────────────────────────────────────────────────────────
+m_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+            data = analysis_df_plus)
+
+
+# ── Step 1: Document correlations between PC3 and confounders ──────────────────
+
+# 1a. Climate (continuous)
+cat("=== 1a. PC3 ~ ai_sc ===\n")
+print(cor.test(analysis_df_plus$PC3, analysis_df_plus$ai_sc))
+# correlation 38%
+
+# graph in scatterplot
+library(tidyverse)
+
+# Compute correlation stats for the annotation
+cor_res <- cor.test(analysis_df_plus$PC3, analysis_df_plus$ai_sc)
+r_val   <- round(cor_res$estimate, 3)
+p_label <- if (cor_res$p.value < 0.001) "p < 0.001" else paste0("p = ", round(cor_res$p.value, 3))
+ann     <- paste0("r = ", r_val
+                  #, "\n", p_label
+                  )
+
+ggplot(analysis_df_plus, aes(x = ai_sc, y = PC3)) +
+  geom_point(
+    color = "#2a78d6",
+    alpha = 0.50,
+    size  = 1.8,
+    shape = 16
+  ) +
+  geom_smooth(
+    method    = "lm",
+    se        = TRUE,
+    color     = "#1c5cab",
+    fill      = "#2a78d6",
+    alpha     = 0.15,
+    linewidth = 0.9
+  ) +
+  annotate(
+    "text",
+    x        = Inf, y = Inf,
+    label    = ann,
+    hjust    = 1.1, vjust = 1.5,
+    size     = 3.8,
+    color    = "#52514e"
+  ) +
+  labs(
+    x        = "Aridity index (scaled)",
+    y        = "PC3"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    axis.title       = element_text(color = "#52514e"),
+    axis.text        = element_text(color = "#898781"),
+    panel.grid.major = element_line(color = "#e1e0d9", linewidth = 0.4),
+    panel.grid.minor = element_blank(),
+    plot.background  = element_rect(fill = "#fcfcfb", color = NA),
+    panel.background = element_rect(fill = "#fcfcfb", color = NA)
+  )
+
+ggsave(here::here("figs/PC3_ai_corr.jpg"), width = 7, height = 4)
+
+# 1b. Native status
+cat("\n=== 1b. PC3 ~ Native_Status ===\n")
+print(t.test(PC3 ~ Native_Status, data = analysis_df_plus))
+#there is a true difference in PC3 means between native and nonnative
+
+# 1c. Functional type
+cat("\n=== 1c. PC3 ~ Growth_Habit ===\n")
+print(t.test(PC3 ~ Growth_Habit, data = analysis_df_plus))
+#print(summary(aov_gh))
+#print(TukeyHSD(aov_gh))
+# there is a true difference in PC3 means between grasses and forbs
+
+# Visualization
+confounder_labels <- c(
+  Native_Status = "Native-2",
+  Growth_Habit  = "Functional Type"
+)
+
+analysis_df_plus %>%
+  pivot_longer(cols = c(Native_Status, Growth_Habit),
+               names_to = "confounder", values_to = "level") %>%
+  ggplot(aes(x = level, y = PC3, fill = level)) +
+  geom_boxplot(alpha = 0.7) +
+  facet_wrap(~ confounder,
+             scales   = "free_x",
+             labeller = labeller(confounder = confounder_labels)) +
+  labs(y = "PC3", x = NULL) +
+  theme_bw() + theme(legend.position = "none")
+
+ggsave(here::here("figs/confounding graph.jpg"), width = 7, height = 4)
+
+# change names and colors
+# Add PC3 values to the side
+
+# ── Step 2: Full mixed model with confounders ──────────────────────────────────
+
+m_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
+                 ai_sc + Native_Status + Growth_Habit +
+                 (1 | Scientific_Name) +
+                 (1 | Plot),
+               REML = FALSE,
+               data = analysis_df_plus)
+
+cat("\n=== 2a. Baseline model summary ===\n")
+print(summary(m_3))
+
+cat("\n=== 2b. Full model summary ===\n")
+print(summary(m_full))
+
+# Type III tests with Satterthwaite df (requires lmerTest)
+cat("\n=== 2c. Type III ANOVA — full model ===\n")
+print(anova(m_full, type = "III"))
+
+# Coefficient stability: the key diagnostic
+cat("\n=== 2d. PC3 coefficient: baseline vs. full model ===\n")
+tibble(
+  model    = c("Baseline", "Full (+ confounders)"),
+  estimate = c(fixef(m_3)["PC3"],   fixef(m_full)["PC3"]),
+  SE       = c(sqrt(diag(vcov(m_3)))["PC3"], sqrt(diag(vcov(m_full)))["PC3"]),
+  p        = c(summary(m_3)$coef["PC3",    "Pr(>|t|)"],
+               summary(m_full)$coef["PC3", "Pr(>|t|)"])
+) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
+  print()
+
+# LRT: does adding confounders improve the model?
+cat("\n=== 2e. Likelihood ratio test: baseline vs. full ===\n")
+print(anova(m_3, m_full))
+
+# Marginal and conditional R² for both models
+cat("\n=== 2f. R² comparison ===\n")
+tibble(
+  model       = c("Baseline", "Full (+ confounders)"),
+  R2_marginal = c(r.squaredGLMM(m_3)[1, "R2m"],    r.squaredGLMM(m_full)[1, "R2m"]),
+  R2_cond     = c(r.squaredGLMM(m_3)[1, "R2c"],    r.squaredGLMM(m_full)[1, "R2c"])
+) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 3))) %>%
+  print()
+
+
+# ── Step 3: Variance partitioning with partR2 ──────────────────────────────────
+# partR2 computes semi-partial R² for each predictor (or set) within a mixed model.
+# Using marginal R² isolates fixed-effect contributions, independent of random structure.
+# Note: set nboot = 1000 for final analysis; 100 is fine for exploration.
+
+cat("\n=== 3. Variance partitioning (marginal R²) ===\n")
+
+# pr2 <- partR2(m_full,
+#              partvars = c("PC3", "ai_sc", "Native_Status", "Growth_Habit"),
+#              R2_type  = "marginal",
+#              nboot    = 1000,
+#              CI       = 0.95,
+#              data     = analysis_df_plus)
+write.csv(as.data.frame(print(pr2)),here::here("data/pr2_confounding.csv"))
+pr2 <- read_csv(here::here("data/pr2_confounding.csv"))
+pr2
+print(pr2)
+
+
+forestplot(pr2)  # uncomment for a tidy visual of unique R² + CIs
+
+```
+
+
+
+Make a graph of predicted values one panel is PC3 lines
 
 ```{r}
 library(ggeffects)
 library(ggplot2)
 library(viridis)
 
-pred_pc3 <- ggpredict(m_both, terms = c("Veg_Mass_ln", "PC3"))
+pred_pc3 <- ggpredict(m_3_reml, terms = c("Veg_Mass_ln", "PC3"))
 
 library(dplyr)
 
@@ -5529,8 +5504,8 @@ p_main <- ggplot() +
   ) +
   labs(
     x = "Ln(Vegetative Biomass)",
-    y = "Predicted\nLn(Reproductive Biomass)",
-    tag = "A"
+    y = "Predicted\nLn(Reproductive Biomass)"
+ #   , tag = "A"
   ) +
 
   theme_classic() +
@@ -5610,12 +5585,55 @@ p_all
 ggsave(here::here("figs/m_both_PC3_spei.jpg"), p_all, width = 7, height = 4)
 ```
 
+# Who are those guys
+```{r}
+PC_order <- analysis_df_plus |> 
+  arrange(PC3) |> # arranged smallest to largest
+  select(
+    Sp_Code
+    , Scientific_Name
+    , PC3
+  )
+head(PC_order) #these are low PC3 values
+tail(PC_order)
+
+```
+
+Lowest PC3 (big seeds, tall, slow growth) is BRODIA. High PC3 (small seeds, short, fast growth) is HYPGLA. My impression is that the ends seem dominated by non-natives and natives are more likely to fall in the middle.
+
 
 ```{r}
 # SPEI predictions (3 lines: low, mean, high)
 pred_pc3 <- ggpredict(m_both, terms = c("Veg_Mass_ln", "PC3"))
 
 library(dplyr)
+
+str(analysis_df_plus)
+analysis_df_plus_2 <- analysis_df_plus |> 
+  select(
+    Plant_ID
+    , Sp_Code
+    , Scientific_Name
+    , Native_Status
+    , Growth_Habit
+    , Growth_2
+    , Rating
+    , Rating_2
+    , Plot
+    , Block
+    , Shelter
+    , Plot_number
+    , Population
+    , Treatment
+    , total_fl_mass_ln
+    , Veg_Mass_ln
+    , ai_sc
+    , PC1
+    , PC2
+    , PC3
+  )
+
+str(analysis_df_plus_2)
 
 pred_pc3 <- as.data.frame(pred_pc3) %>%
   mutate(panel = "PC3")
