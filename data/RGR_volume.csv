@@ -135,10 +135,10 @@ H7.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,
 H7.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MA,0.12743849516531888
 H7.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_AM,0.10965281501550636
 H7.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MJ,NA
-I7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_FM,NA
-I7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_MA,0.08693363329432766
-I7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_AM,NA
-I7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_MJ,NA
+I7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_FM,NA
+I7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_MA,0.08693363329432766
+I7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_AM,NA
+I7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I7,4,I,7,MCL,Drought,rgr_v_MJ,NA
 G1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_FM,NA
 G1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_MA,0.09393034308087868
 G1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_AM,NA
@@ -199,10 +199,10 @@ H2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H2,3,H,2,ANGELO,
 H2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H2,3,H,2,ANGELO,Control,rgr_v_MA,0.09445702372067916
 H2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H2,3,H,2,ANGELO,Control,rgr_v_AM,0.07634788211003896
 H2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H2,3,H,2,ANGELO,Control,rgr_v_MJ,NA
-B7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_FM,NA
-B7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_MA,0.09227152458316734
-B7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_AM,NA
-B7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_MJ,NA
+B7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_FM,NA
+B7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_MA,0.09227152458316734
+B7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_AM,NA
+B7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B7,2,B,7,BORR,Drought,rgr_v_MJ,NA
 B7.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,B7,2,B,7,BORR,Drought,rgr_v_FM,0.11806361934795057
 B7.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,B7,2,B,7,BORR,Drought,rgr_v_MA,0.08456189075780515
 B7.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,B7,2,B,7,BORR,Drought,rgr_v_AM,-0.02790075508481187
@@ -455,10 +455,10 @@ A3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A3,1,A,3,BO
 A3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_MA,0.10812863728194544
 A3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_AM,NA
 A3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_MJ,NA
-A3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_FM,NA
-A3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_MA,0.0890010088781341
-A3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_AM,NA
-A3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_MJ,NA
+A3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_FM,NA
+A3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_MA,0.0890010088781341
+A3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_AM,NA
+A3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A3,1,A,3,BORR,Drought,rgr_v_MJ,NA
 A3.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,A3,1,A,3,BORR,Drought,rgr_v_FM,0.11664993941358476
 A3.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,A3,1,A,3,BORR,Drought,rgr_v_MA,0.09334394053325884
 A3.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,A3,1,A,3,BORR,Drought,rgr_v_AM,0.0399823668448598
@@ -623,10 +623,10 @@ E6.CALMEN.1,CALMEN,Calandrinia menziesii,Native,Forb,Native,CalFlora,E6,5,E,6,SE
 E6.CALMEN.1,CALMEN,Calandrinia menziesii,Native,Forb,Native,CalFlora,E6,5,E,6,SEDG,Control,rgr_v_MA,0.0647522186188373
 E6.CALMEN.1,CALMEN,Calandrinia menziesii,Native,Forb,Native,CalFlora,E6,5,E,6,SEDG,Control,rgr_v_AM,NA
 E6.CALMEN.1,CALMEN,Calandrinia menziesii,Native,Forb,Native,CalFlora,E6,5,E,6,SEDG,Control,rgr_v_MJ,NA
-F2.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,F2,1,F,2,WWP,Control,rgr_v_FM,0.06917348345698901
-F2.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,F2,1,F,2,WWP,Control,rgr_v_MA,0.08600077528262103
-F2.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,F2,1,F,2,WWP,Control,rgr_v_AM,0.0436891564498616
-F2.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,F2,1,F,2,WWP,Control,rgr_v_MJ,NA
+F2.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,F2,1,F,2,WWP,Control,rgr_v_FM,0.06917348345698901
+F2.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,F2,1,F,2,WWP,Control,rgr_v_MA,0.08600077528262103
+F2.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,F2,1,F,2,WWP,Control,rgr_v_AM,0.0436891564498616
+F2.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,F2,1,F,2,WWP,Control,rgr_v_MJ,NA
 G4.EROCIC.1,EROCIC,Erodium cicutarium,Non-native,Forb,Non-native,CalFlora,G4,2,G,4,WWP,Control,rgr_v_FM,0.08992236398336495
 G4.EROCIC.1,EROCIC,Erodium cicutarium,Non-native,Forb,Non-native,CalFlora,G4,2,G,4,WWP,Control,rgr_v_MA,0.10159271244446208
 G4.EROCIC.1,EROCIC,Erodium cicutarium,Non-native,Forb,Non-native,CalFlora,G4,2,G,4,WWP,Control,rgr_v_AM,0.10726011359516752
@@ -659,10 +659,10 @@ E5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,E5,5,E,5,SEDG,C
 E5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_MA,0.08539881372347127
 E5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_AM,NA
 E5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_MJ,NA
-E5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_FM,NA
-E5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_MA,0.03101326345660078
-E5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_AM,NA
-E5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_MJ,NA
+E5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_FM,NA
+E5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_MA,0.03101326345660078
+E5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_AM,NA
+E5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E5,5,E,5,SEDG,Control,rgr_v_MJ,NA
 J4.PHATAN.1,PHATAN,Phacelia tanacetifolia,Native,Forb,Native,CalFlora,J4,5,J,4,WWP,Drought,rgr_v_FM,0.12782304724160592
 J4.PHATAN.1,PHATAN,Phacelia tanacetifolia,Native,Forb,Native,CalFlora,J4,5,J,4,WWP,Drought,rgr_v_MA,0.03763965497301289
 J4.PHATAN.1,PHATAN,Phacelia tanacetifolia,Native,Forb,Native,CalFlora,J4,5,J,4,WWP,Drought,rgr_v_AM,NA
@@ -691,10 +691,10 @@ A4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A4,1,A,4,WW
 A4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A4,1,A,4,WWP,Drought,rgr_v_MA,0.10769076845085668
 A4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A4,1,A,4,WWP,Drought,rgr_v_AM,NA
 A4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A4,1,A,4,WWP,Drought,rgr_v_MJ,NA
-A6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_FM,NA
-A6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_MA,0.06032743845343043
-A6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_AM,0.10564901360050294
-A6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_MJ,NA
+A6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_FM,NA
+A6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_MA,0.06032743845343043
+A6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_AM,0.10564901360050294
+A6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A6,1,A,6,SEDG,Drought,rgr_v_MJ,NA
 A6.MICCAL.1,MICCAL,Micropus californicus,Native,Forb,Native,CalFlora,A6,1,A,6,SEDG,Drought,rgr_v_FM,0.10774362570334342
 A6.MICCAL.1,MICCAL,Micropus californicus,Native,Forb,Native,CalFlora,A6,1,A,6,SEDG,Drought,rgr_v_MA,0.11433756962823262
 A6.MICCAL.1,MICCAL,Micropus californicus,Native,Forb,Native,CalFlora,A6,1,A,6,SEDG,Drought,rgr_v_AM,NA
@@ -703,10 +703,10 @@ A6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,A6,1,A,6,SEDG,Drou
 A6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,A6,1,A,6,SEDG,Drought,rgr_v_MA,0.06598248333454668
 A6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,A6,1,A,6,SEDG,Drought,rgr_v_AM,0.0535530036032333
 A6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,A6,1,A,6,SEDG,Drought,rgr_v_MJ,0.03967586924788864
-A7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_FM,NA
-A7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_MA,0.09367972358485092
-A7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_AM,0.06439295566930238
-A7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_MJ,NA
+A7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_FM,NA
+A7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_MA,0.09367972358485092
+A7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_AM,0.06439295566930238
+A7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A7,1,A,7,SEDG,Drought,rgr_v_MJ,NA
 A7.MICCAL.1,MICCAL,Micropus californicus,Native,Forb,Native,CalFlora,A7,1,A,7,SEDG,Drought,rgr_v_FM,0.09898274771531598
 A7.MICCAL.1,MICCAL,Micropus californicus,Native,Forb,Native,CalFlora,A7,1,A,7,SEDG,Drought,rgr_v_MA,0.0993960535933972
 A7.MICCAL.1,MICCAL,Micropus californicus,Native,Forb,Native,CalFlora,A7,1,A,7,SEDG,Drought,rgr_v_AM,NA
@@ -727,18 +727,18 @@ B2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL
 B2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MA,0.09016327671263998
 B2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_AM,NA
 B2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MJ,NA
-B3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_FM,NA
-B3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_MA,0.08513646692896538
-B3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_AM,NA
-B3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_MJ,NA
+B3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_FM,NA
+B3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_MA,0.08513646692896538
+B3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_AM,NA
+B3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B3,2,B,3,SEDG,Drought,rgr_v_MJ,NA
 B4.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_FM,0.09807525432506171
 B4.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_MA,0.11130161549905045
 B4.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_AM,0.00971166199709125
 B4.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_MJ,0.03010029199045356
-B5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_FM,NA
-B5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_MA,0.04688261320329722
-B5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_AM,0.1271650095922474
-B5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_MJ,NA
+B5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_FM,NA
+B5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_MA,0.04688261320329722
+B5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_AM,0.1271650095922474
+B5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B5,2,B,5,MCL,Drought,rgr_v_MJ,NA
 B5.LUPBIC.1,LUPBIC,Lupinus bicolor,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drought,rgr_v_FM,0.1076653447193938
 B5.LUPBIC.1,LUPBIC,Lupinus bicolor,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drought,rgr_v_MA,0.12095185493308176
 B5.LUPBIC.1,LUPBIC,Lupinus bicolor,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drought,rgr_v_AM,0.00423545379895116
@@ -747,10 +747,10 @@ B5.PLAERE.1,PLAERE,Plantago erecta,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drou
 B5.PLAERE.1,PLAERE,Plantago erecta,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drought,rgr_v_MA,0.04951605542905359
 B5.PLAERE.1,PLAERE,Plantago erecta,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drought,rgr_v_AM,NA
 B5.PLAERE.1,PLAERE,Plantago erecta,Native,Forb,Native,CalFlora,B5,2,B,5,MCL,Drought,rgr_v_MJ,NA
-B6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_FM,NA
-B6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_MA,0.10127584902289612
-B6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_AM,NA
-B6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_MJ,NA
+B6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_FM,NA
+B6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_MA,0.10127584902289612
+B6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_AM,NA
+B6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_MJ,NA
 B6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_FM,NA
 B6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_MA,0.09147738923556424
 B6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,B6,2,B,6,SEDG,Drought,rgr_v_AM,NA
@@ -783,18 +783,18 @@ E5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E5,5,E,5,SEDG,Cont
 E5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E5,5,E,5,SEDG,Control,rgr_v_MA,0.03046650351099519
 E5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E5,5,E,5,SEDG,Control,rgr_v_AM,0.02157615543388358
 E5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E5,5,E,5,SEDG,Control,rgr_v_MJ,0.12148442382726544
-E6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_FM,NA
-E6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_MA,0.08558522347075602
-E6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_AM,-0.01304966840835289
-E6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_MJ,NA
+E6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_FM,NA
+E6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_MA,0.08558522347075602
+E6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_AM,-0.01304966840835289
+E6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E6,5,E,6,SEDG,Control,rgr_v_MJ,NA
 G8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_FM,0.0941981908461237
 G8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_MA,0.07743468227597276
 G8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_AM,NA
 G8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_MJ,NA
-I2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_FM,NA
-I2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_MA,0.06653513014475901
-I2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_AM,NA
-I2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_MJ,NA
+I2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_FM,NA
+I2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_MA,0.06653513014475901
+I2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_AM,NA
+I2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I2,4,I,2,SEDG,Drought,rgr_v_MJ,NA
 I3.BROARE.1,BROARE,Bromus arenarius,Non-native,Grass,Non-native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_FM,NA
 I3.BROARE.1,BROARE,Bromus arenarius,Non-native,Grass,Non-native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_MA,0.06022556300134879
 I3.BROARE.1,BROARE,Bromus arenarius,Non-native,Grass,Non-native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_AM,-0.0448175976546813
@@ -819,10 +819,10 @@ J5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,J5,5,J,5,SEDG,D
 J5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_MA,0.12091337208698982
 J5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_AM,-0.00672100340049507
 J5.AVEFAT.1,AVEFAT,Avena fatua,Non-native,Grass,Moderate,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_MJ,NA
-J5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_FM,NA
-J5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_MA,0.05777592799244063
-J5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_AM,NA
-J5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_MJ,NA
+J5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_FM,NA
+J5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_MA,0.05777592799244063
+J5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_AM,NA
+J5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J5,5,J,5,SEDG,Drought,rgr_v_MJ,NA
 J6.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_FM,0.09405501028653908
 J6.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_MA,0.11090469021905486
 J6.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_AM,0.04910215279027731
@@ -1079,10 +1079,10 @@ A1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A1,1,A,1,AN
 A1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_MA,0.11506141759633154
 A1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_AM,0.07625065958903521
 A1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_MJ,NA
-A1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_FM,NA
-A1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_MA,0.07829135308123929
-A1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_AM,0.06240923628829124
-A1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_MJ,NA
+A1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_FM,NA
+A1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_MA,0.07829135308123929
+A1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_AM,0.06240923628829124
+A1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A1,1,A,1,ANGELO,Drought,rgr_v_MJ,NA
 A1.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,A1,1,A,1,ANGELO,Drought,rgr_v_FM,0.09445871533125222
 A1.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,A1,1,A,1,ANGELO,Drought,rgr_v_MA,0.1188652119981514
 A1.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,A1,1,A,1,ANGELO,Drought,rgr_v_AM,-0.00765076432531639
@@ -1159,10 +1159,10 @@ A5.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,A5,1,A,5,MCL,
 A5.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MA,NA
 A5.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_AM,0.01519968272576576
 A5.AVEBAR.1,AVEBAR,Avena barbata,Non-native,Grass,Moderate,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MJ,NA
-A5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_FM,NA
-A5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MA,0.05294871838355217
-A5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_AM,0.12035960397896887
-A5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MJ,NA
+A5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_FM,NA
+A5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MA,0.05294871838355217
+A5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_AM,0.12035960397896887
+A5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MJ,NA
 A5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_FM,NA
 A5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_MA,0.0847850463704264
 A5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,A5,1,A,5,MCL,Drought,rgr_v_AM,NA
@@ -1235,10 +1235,10 @@ A8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A8,1,A,8,MC
 A8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MA,0.06776800017115314
 A8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_AM,0.01888638051733302
 A8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MJ,NA
-A8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_FM,NA
-A8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MA,0.0893975117921284
-A8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_AM,0.05387064747128221
-A8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MJ,NA
+A8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_FM,NA
+A8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MA,0.0893975117921284
+A8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_AM,0.05387064747128221
+A8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MJ,NA
 A8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_FM,NA
 A8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_MA,0.07636357483634153
 A8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,A8,1,A,8,MCL,Drought,rgr_v_AM,NA
@@ -1263,10 +1263,10 @@ B1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B1,2,B,1,BO
 B1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_MA,0.12601713382668372
 B1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_AM,NA
 B1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_MJ,NA
-B1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_FM,NA
-B1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_MA,0.10977554301486464
-B1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_AM,0.00300906308648246
-B1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_MJ,NA
+B1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_FM,NA
+B1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_MA,0.10977554301486464
+B1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_AM,0.00300906308648246
+B1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B1,2,B,1,BORR,Drought,rgr_v_MJ,NA
 B1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,B1,2,B,1,BORR,Drought,rgr_v_FM,0.03443202862452161
 B1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,B1,2,B,1,BORR,Drought,rgr_v_MA,0.10791214812072764
 B1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,B1,2,B,1,BORR,Drought,rgr_v_AM,-0.0274629326129317
@@ -1295,10 +1295,10 @@ B2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B2,2,B,2,MC
 B2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MA,0.12915869372601116
 B2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_AM,NA
 B2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MJ,NA
-B2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_FM,NA
-B2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MA,0.09069245063942288
-B2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_AM,0.09541062086786346
-B2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MJ,NA
+B2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_FM,NA
+B2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MA,0.09069245063942288
+B2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_AM,0.09541062086786346
+B2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MJ,NA
 B2.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_FM,0.05465028358673338
 B2.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_MA,0.06199395475729847
 B2.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,B2,2,B,2,MCL,Drought,rgr_v_AM,-9.863651111832183e-4
@@ -1347,10 +1347,10 @@ B3.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,B3,2,B,3,SEDG,Drou
 B3.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,B3,2,B,3,SEDG,Drought,rgr_v_MA,0.04371625077580193
 B3.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,B3,2,B,3,SEDG,Drought,rgr_v_AM,NA
 B3.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,B3,2,B,3,SEDG,Drought,rgr_v_MJ,NA
-B4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_FM,NA
-B4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_MA,NA
-B4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_AM,NA
-B4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_MJ,NA
+B4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_FM,NA
+B4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_MA,NA
+B4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_AM,NA
+B4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,B4,2,B,4,ANGELO,Drought,rgr_v_MJ,NA
 B4.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_FM,0.09305106034779516
 B4.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_MA,0.08852960791203499
 B4.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,B4,2,B,4,ANGELO,Drought,rgr_v_AM,NA
@@ -1443,10 +1443,10 @@ C1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C1,3,C,1,MC
 C1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MA,0.12576526543396424
 C1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_AM,0.04673419311629041
 C1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MJ,NA
-C1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_FM,NA
-C1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MA,0.10226529258693356
-C1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_AM,NA
-C1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MJ,NA
+C1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_FM,NA
+C1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MA,0.10226529258693356
+C1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_AM,NA
+C1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MJ,NA
 C1.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_FM,NA
 C1.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_MA,0.10826317024231016
 C1.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,C1,3,C,1,MCL,Drought,rgr_v_AM,NA
@@ -1479,10 +1479,10 @@ C2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C2,3,C,2,SE
 C2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MA,0.07490120833406409
 C2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_AM,-0.01395392997956659
 C2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MJ,NA
-C2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_FM,NA
-C2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MA,0.08112044518001499
-C2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_AM,-0.00849633681934466
-C2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MJ,NA
+C2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_FM,NA
+C2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MA,0.08112044518001499
+C2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_AM,-0.00849633681934466
+C2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MJ,NA
 C2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_FM,NA
 C2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_MA,0.01347038451456776
 C2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,C2,3,C,2,SEDG,Drought,rgr_v_AM,NA
@@ -1511,10 +1511,10 @@ C3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C3,3,C,3,AN
 C3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_MA,0.08046971904055006
 C3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_AM,0.0654571774285051
 C3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_MJ,NA
-C3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_FM,NA
-C3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_MA,0.08710536617705597
-C3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_AM,NA
-C3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_MJ,NA
+C3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_FM,NA
+C3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_MA,0.08710536617705597
+C3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_AM,NA
+C3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C3,3,C,3,ANGELO,Drought,rgr_v_MJ,NA
 C3.DAUPUS.1-C8,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C3,3,C,3,ANGELO,Drought,rgr_v_FM,NA
 C3.DAUPUS.1-C8,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C3,3,C,3,ANGELO,Drought,rgr_v_MA,0.09026834003674036
 C3.DAUPUS.1-C8,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C3,3,C,3,ANGELO,Drought,rgr_v_AM,NA
@@ -1539,10 +1539,10 @@ C4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C4,3,C,4,BO
 C4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_MA,0.12866547088160293
 C4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_AM,-0.06411921627312474
 C4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_MJ,NA
-C4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_FM,NA
-C4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_MA,0.09613669588734618
-C4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_AM,NA
-C4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_MJ,NA
+C4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_FM,NA
+C4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_MA,0.09613669588734618
+C4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_AM,NA
+C4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C4,3,C,4,BORR,Drought,rgr_v_MJ,NA
 C4.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C4,3,C,4,BORR,Drought,rgr_v_FM,0.10516798113152244
 C4.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C4,3,C,4,BORR,Drought,rgr_v_MA,0.08161796685390416
 C4.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C4,3,C,4,BORR,Drought,rgr_v_AM,0.06605365093230862
@@ -1567,10 +1567,10 @@ C5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C5,3,C,5,BO
 C5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_MA,0.11753681581986895
 C5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_AM,-0.08288700065420815
 C5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_MJ,NA
-C5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_FM,NA
-C5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_MA,0.09005614801535154
-C5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_AM,NA
-C5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_MJ,NA
+C5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_FM,NA
+C5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_MA,0.09005614801535154
+C5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_AM,NA
+C5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C5,3,C,5,BORR,Drought,rgr_v_MJ,NA
 C5.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C5,3,C,5,BORR,Drought,rgr_v_FM,0.08444860137562916
 C5.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C5,3,C,5,BORR,Drought,rgr_v_MA,0.0854505213093546
 C5.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,C5,3,C,5,BORR,Drought,rgr_v_AM,0.04823449501014242
@@ -1651,10 +1651,10 @@ C8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C8,3,C,8,AN
 C8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_MA,0.06406549212871034
 C8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_AM,0.10491884384590984
 C8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_MJ,NA
-C8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_FM,NA
-C8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_MA,0.1108829036816507
-C8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_AM,0.1140839611712786
-C8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_MJ,NA
+C8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_FM,NA
+C8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_MA,0.1108829036816507
+C8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_AM,0.1140839611712786
+C8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,C8,3,C,8,ANGELO,Drought,rgr_v_MJ,NA
 C8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,C8,3,C,8,ANGELO,Drought,rgr_v_FM,0.13347117206568998
 C8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,C8,3,C,8,ANGELO,Drought,rgr_v_MA,0.09490986258352628
 C8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,C8,3,C,8,ANGELO,Drought,rgr_v_AM,0.06393808117377862
@@ -1691,10 +1691,10 @@ D1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D1,4,D,1,AN
 D1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_MA,0.04699708708226995
 D1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_AM,0.14036666426409808
 D1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_MJ,NA
-D1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_FM,NA
-D1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_MA,0.09221322506639534
-D1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_AM,0.11217665744407984
-D1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_MJ,NA
+D1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_FM,NA
+D1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_MA,0.09221322506639534
+D1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_AM,0.11217665744407984
+D1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D1,4,D,1,ANGELO,Control,rgr_v_MJ,NA
 D1.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,D1,4,D,1,ANGELO,Control,rgr_v_FM,0.1012570666169157
 D1.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,D1,4,D,1,ANGELO,Control,rgr_v_MA,0.0973748480587744
 D1.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,D1,4,D,1,ANGELO,Control,rgr_v_AM,0.0730395033377501
@@ -1719,10 +1719,10 @@ D2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D2,4,D,2,BO
 D2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_MA,0.10444393121688514
 D2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_AM,NA
 D2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_MJ,NA
-D2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_FM,NA
-D2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_MA,0.06638722311880813
-D2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_AM,NA
-D2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_MJ,NA
+D2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_FM,NA
+D2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_MA,0.06638722311880813
+D2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_AM,NA
+D2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D2,4,D,2,BORR,Control,rgr_v_MJ,NA
 D2.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,D2,4,D,2,BORR,Control,rgr_v_FM,0.09608859735771548
 D2.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,D2,4,D,2,BORR,Control,rgr_v_MA,0.10965482985854692
 D2.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,D2,4,D,2,BORR,Control,rgr_v_AM,0.06979628542633448
@@ -1763,10 +1763,10 @@ D4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D4,4,D,4,MC
 D4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MA,0.11688526324399937
 D4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_AM,NA
 D4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MJ,NA
-D4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_FM,NA
-D4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MA,0.07610556690456484
-D4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_AM,NA
-D4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MJ,NA
+D4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_FM,NA
+D4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MA,0.07610556690456484
+D4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_AM,NA
+D4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MJ,NA
 D4.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_FM,NA
 D4.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_MA,0.06961409767814773
 D4.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,D4,4,D,4,MCL,Control,rgr_v_AM,NA
@@ -1823,10 +1823,10 @@ D6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D6,4,D,6,BO
 D6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_MA,0.1147534124229398
 D6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_AM,0.03000973040057122
 D6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_MJ,NA
-D6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_FM,NA
-D6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_MA,0.11520598386931692
-D6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_AM,NA
-D6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_MJ,NA
+D6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_FM,NA
+D6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_MA,0.11520598386931692
+D6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_AM,NA
+D6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D6,4,D,6,BORR,Control,rgr_v_MJ,NA
 D6.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,D6,4,D,6,BORR,Control,rgr_v_FM,0.07783640596221254
 D6.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,D6,4,D,6,BORR,Control,rgr_v_MA,0.0938754595247481
 D6.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,D6,4,D,6,BORR,Control,rgr_v_AM,0.01809345219649907
@@ -1863,10 +1863,10 @@ D7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D7,4,D,7,SE
 D7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MA,NA
 D7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_AM,NA
 D7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MJ,NA
-D7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_FM,NA
-D7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MA,0.10479547006960406
-D7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_AM,NA
-D7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MJ,NA
+D7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_FM,NA
+D7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MA,0.10479547006960406
+D7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_AM,NA
+D7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MJ,NA
 D7.CENMEL.1,CENMEL,Centaurea melitensis,Non-native,Forb,Moderate,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_FM,0.14289167503449307
 D7.CENMEL.1,CENMEL,Centaurea melitensis,Non-native,Forb,Moderate,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_MA,0.09048270304775002
 D7.CENMEL.1,CENMEL,Centaurea melitensis,Non-native,Forb,Moderate,Cal IPC,D7,4,D,7,SEDG,Control,rgr_v_AM,0.07269940454794188
@@ -1887,10 +1887,10 @@ D8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D8,4,D,8,SE
 D8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MA,0.0784567848974356
 D8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_AM,-0.01815530337892928
 D8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MJ,NA
-D8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_FM,NA
-D8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MA,0.04444211489445996
-D8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_AM,NA
-D8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MJ,NA
+D8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_FM,NA
+D8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MA,0.04444211489445996
+D8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_AM,NA
+D8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MJ,NA
 D8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_FM,NA
 D8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_MA,0.04107145604308773
 D8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,D8,4,D,8,SEDG,Control,rgr_v_AM,NA
@@ -1915,10 +1915,10 @@ E1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E1,5,E,1,AN
 E1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_MA,0.07118362099858823
 E1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_AM,0.11354520231509375
 E1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_MJ,NA
-E1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_FM,NA
-E1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_MA,0.08140359379317966
-E1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_AM,0.08530418666047901
-E1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_MJ,NA
+E1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_FM,NA
+E1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_MA,0.08140359379317966
+E1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_AM,0.08530418666047901
+E1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E1,5,E,1,ANGELO,Control,rgr_v_MJ,NA
 E1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E1,5,E,1,ANGELO,Control,rgr_v_FM,0.08731007312648022
 E1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E1,5,E,1,ANGELO,Control,rgr_v_MA,0.1166382737708316
 E1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E1,5,E,1,ANGELO,Control,rgr_v_AM,0.04104631858288895
@@ -1959,10 +1959,10 @@ E3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E3,5,E,3,AN
 E3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_MA,0.06919028252691871
 E3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_AM,0.1132069900407274
 E3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_MJ,NA
-E3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_FM,NA
-E3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_MA,0.05499597515283231
-E3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_AM,0.07244168368430952
-E3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_MJ,NA
+E3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_FM,NA
+E3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_MA,0.05499597515283231
+E3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_AM,0.07244168368430952
+E3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E3,5,E,3,ANGELO,Control,rgr_v_MJ,NA
 E3.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E3,5,E,3,ANGELO,Control,rgr_v_FM,0.0867717337445828
 E3.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E3,5,E,3,ANGELO,Control,rgr_v_MA,0.06504462599073223
 E3.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E3,5,E,3,ANGELO,Control,rgr_v_AM,0.07029935111520559
@@ -2047,10 +2047,10 @@ E6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E6,5,E,6,SEDG,Cont
 E6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E6,5,E,6,SEDG,Control,rgr_v_MA,0.0236764250025871
 E6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E6,5,E,6,SEDG,Control,rgr_v_AM,0.05558854714133983
 E6.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,E6,5,E,6,SEDG,Control,rgr_v_MJ,0.00245220122333436
-E7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_FM,NA
-E7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_MA,0.07561755506707286
-E7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_AM,NA
-E7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_MJ,NA
+E7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_FM,NA
+E7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_MA,0.07561755506707286
+E7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_AM,NA
+E7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_MJ,NA
 E7.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_FM,NA
 E7.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_MA,0.09358097277745872
 E7.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,E7,5,E,7,MCL,Control,rgr_v_AM,NA
@@ -2071,10 +2071,10 @@ E8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E8,5,E,8,BO
 E8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_MA,0.09785917928938428
 E8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_AM,0.04787887301043351
 E8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_MJ,NA
-E8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_FM,NA
-E8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_MA,0.09355826274189948
-E8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_AM,NA
-E8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_MJ,NA
+E8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_FM,NA
+E8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_MA,0.09355826274189948
+E8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_AM,NA
+E8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,E8,5,E,8,BORR,Control,rgr_v_MJ,NA
 E8.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E8,5,E,8,BORR,Control,rgr_v_FM,0.03961924238532726
 E8.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E8,5,E,8,BORR,Control,rgr_v_MA,0.09065577581363318
 E8.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,E8,5,E,8,BORR,Control,rgr_v_AM,0.00448459062924817
@@ -2111,10 +2111,10 @@ F1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F1,1,F,1,AN
 F1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_MA,0.06105609922913337
 F1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_AM,0.09592463851235268
 F1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_MJ,NA
-F1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_FM,NA
-F1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_MA,0.0904300105496711
-F1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_AM,0.10538888387120844
-F1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_MJ,NA
+F1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_FM,NA
+F1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_MA,0.0904300105496711
+F1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_AM,0.10538888387120844
+F1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F1,1,F,1,ANGELO,Control,rgr_v_MJ,NA
 F1.DANCAL.1,DANCAL,Danthonia californica,Native,Grass,Native,CalFlora,F1,1,F,1,ANGELO,Control,rgr_v_FM,NA
 F1.DANCAL.1,DANCAL,Danthonia californica,Native,Grass,Native,CalFlora,F1,1,F,1,ANGELO,Control,rgr_v_MA,NA
 F1.DANCAL.1,DANCAL,Danthonia californica,Native,Grass,Native,CalFlora,F1,1,F,1,ANGELO,Control,rgr_v_AM,NA
@@ -2171,10 +2171,10 @@ F3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F3,1,F,3,BO
 F3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_MA,0.09640733696513232
 F3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_AM,0.05151308782941419
 F3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_MJ,NA
-F3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_FM,NA
-F3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_MA,0.05635510171563777
-F3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_AM,0.07922858745975835
-F3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_MJ,NA
+F3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_FM,NA
+F3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_MA,0.05635510171563777
+F3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_AM,0.07922858745975835
+F3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F3,1,F,3,BORR,Control,rgr_v_MJ,NA
 F3.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,F3,1,F,3,BORR,Control,rgr_v_FM,0.12401126172603004
 F3.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,F3,1,F,3,BORR,Control,rgr_v_MA,0.09335222172602806
 F3.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,F3,1,F,3,BORR,Control,rgr_v_AM,0.04087009553584964
@@ -2203,10 +2203,10 @@ F4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F4,1,F,4,MC
 F4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MA,0.07131615732134812
 F4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_AM,0.08944713935164525
 F4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MJ,NA
-F4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_FM,NA
-F4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MA,0.03157919940485767
-F4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_AM,0.0981763846151784
-F4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MJ,NA
+F4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_FM,NA
+F4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MA,0.03157919940485767
+F4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_AM,0.0981763846151784
+F4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MJ,NA
 F4.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_FM,0.04756027512316224
 F4.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_MA,0.04454837506319441
 F4.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,F4,1,F,4,MCL,Control,rgr_v_AM,0.06534687948078485
@@ -2231,10 +2231,10 @@ F5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F5,1,F,5,MC
 F5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MA,0.0920630685614487
 F5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_AM,0.07744866429209811
 F5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MJ,NA
-F5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_FM,NA
-F5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MA,0.13887654978617958
-F5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_AM,0.09808184918187396
-F5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MJ,NA
+F5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_FM,NA
+F5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MA,0.13887654978617958
+F5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_AM,0.09808184918187396
+F5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MJ,NA
 F5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_FM,NA
 F5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_MA,0.07057855962319702
 F5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,F5,1,F,5,MCL,Control,rgr_v_AM,NA
@@ -2271,10 +2271,10 @@ F6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F6,1,F,6,SE
 F6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MA,-0.00586216508203752
 F6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_AM,0.02896052301359201
 F6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MJ,NA
-F6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_FM,NA
-F6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MA,0.05100477408375937
-F6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_AM,0.12193821249832994
-F6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MJ,NA
+F6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_FM,NA
+F6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MA,0.05100477408375937
+F6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_AM,0.12193821249832994
+F6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MJ,NA
 F6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_FM,NA
 F6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_MA,0.12636244355506823
 F6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,F6,1,F,6,SEDG,Control,rgr_v_AM,NA
@@ -2335,10 +2335,10 @@ F8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F8,1,F,8,BO
 F8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_MA,0.08483867305850316
 F8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_AM,0.05867801973011438
 F8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_MJ,NA
-F8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_FM,NA
-F8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_MA,0.07798614817366381
-F8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_AM,0.07896132557672174
-F8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_MJ,NA
+F8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_FM,NA
+F8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_MA,0.07798614817366381
+F8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_AM,0.07896132557672174
+F8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,F8,1,F,8,BORR,Control,rgr_v_MJ,NA
 F8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,F8,1,F,8,BORR,Control,rgr_v_FM,0.10285570361421714
 F8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,F8,1,F,8,BORR,Control,rgr_v_MA,0.09145850662722677
 F8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,F8,1,F,8,BORR,Control,rgr_v_AM,0.04135713163192974
@@ -2367,10 +2367,10 @@ F8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,F8,1,F,8,BOR
 F8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,F8,1,F,8,BORR,Control,rgr_v_MA,0.07436824356732562
 F8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,F8,1,F,8,BORR,Control,rgr_v_AM,NA
 F8.VICSAT.1,VICSAT,Vicia sativa,Non-native,Forb,Non-native,CalFlora,F8,1,F,8,BORR,Control,rgr_v_MJ,NA
-G1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_FM,NA
-G1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_MA,0.08833174384261601
-G1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_AM,NA
-G1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_MJ,NA
+G1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_FM,NA
+G1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_MA,0.08833174384261601
+G1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_AM,NA
+G1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G1,2,G,1,BORR,Control,rgr_v_MJ,NA
 G1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,G1,2,G,1,BORR,Control,rgr_v_FM,0.07310378867171519
 G1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,G1,2,G,1,BORR,Control,rgr_v_MA,0.08699088840283808
 G1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,G1,2,G,1,BORR,Control,rgr_v_AM,0.05154630707970359
@@ -2403,10 +2403,10 @@ G2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G2,2,G,2,MC
 G2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MA,0.08081476871663143
 G2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_AM,NA
 G2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MJ,NA
-G2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_FM,NA
-G2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MA,0.08399495331364094
-G2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_AM,NA
-G2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MJ,NA
+G2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_FM,NA
+G2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MA,0.08399495331364094
+G2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_AM,NA
+G2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MJ,NA
 G2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_FM,NA
 G2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_MA,0.0478390839425216
 G2.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G2,2,G,2,MCL,Control,rgr_v_AM,NA
@@ -2439,10 +2439,10 @@ G3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G3,2,G,3,SE
 G3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MA,0.07479589873476812
 G3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_AM,-0.06579987515048048
 G3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MJ,NA
-G3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_FM,NA
-G3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MA,0.07674942056481397
-G3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_AM,NA
-G3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MJ,NA
+G3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_FM,NA
+G3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MA,0.07674942056481397
+G3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_AM,NA
+G3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MJ,NA
 G3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_FM,NA
 G3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_MA,0.07002873100389645
 G3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G3,2,G,3,SEDG,Control,rgr_v_AM,NA
@@ -2487,10 +2487,10 @@ G5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G5,2,G,5,MC
 G5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MA,0.09727772917165171
 G5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_AM,0.06371257359493553
 G5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MJ,NA
-G5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_FM,NA
-G5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MA,0.09324161646044483
-G5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_AM,NA
-G5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MJ,NA
+G5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_FM,NA
+G5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MA,0.09324161646044483
+G5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_AM,NA
+G5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MJ,NA
 G5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_FM,NA
 G5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_MA,0.07023380331772087
 G5.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,G5,2,G,5,MCL,Control,rgr_v_AM,NA
@@ -2527,10 +2527,10 @@ G6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G6,2,G,6,AN
 G6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_MA,0.08116125741478558
 G6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_AM,0.0901935914381088
 G6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_MJ,NA
-G6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_FM,NA
-G6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_MA,0.05866460017026453
-G6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_AM,0.1389104090544176
-G6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_MJ,NA
+G6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_FM,NA
+G6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_MA,0.05866460017026453
+G6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_AM,0.1389104090544176
+G6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G6,2,G,6,ANGELO,Control,rgr_v_MJ,NA
 G6.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,G6,2,G,6,ANGELO,Control,rgr_v_FM,0.09540358260431592
 G6.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,G6,2,G,6,ANGELO,Control,rgr_v_MA,0.12164562916219834
 G6.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,G6,2,G,6,ANGELO,Control,rgr_v_AM,NA
@@ -2555,10 +2555,10 @@ G7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G7,2,G,7,AN
 G7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_MA,0.06364702781266142
 G7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_AM,0.10665780220927716
 G7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_MJ,NA
-G7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_FM,NA
-G7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_MA,0.05722597777692281
-G7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_AM,NA
-G7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_MJ,NA
+G7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_FM,NA
+G7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_MA,0.05722597777692281
+G7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_AM,NA
+G7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G7,2,G,7,ANGELO,Control,rgr_v_MJ,NA
 G7.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,G7,2,G,7,ANGELO,Control,rgr_v_FM,0.08015827902541935
 G7.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,G7,2,G,7,ANGELO,Control,rgr_v_MA,0.09309108187117034
 G7.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,G7,2,G,7,ANGELO,Control,rgr_v_AM,0.02562236744800122
@@ -2579,10 +2579,10 @@ G8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G8,2,G,8,BO
 G8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_MA,0.05298978835269697
 G8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_AM,0.08695220062981704
 G8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_MJ,NA
-G8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_FM,NA
-G8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_MA,0.06245303960402914
-G8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_AM,NA
-G8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_MJ,NA
+G8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_FM,NA
+G8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_MA,0.06245303960402914
+G8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_AM,NA
+G8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,G8,2,G,8,BORR,Control,rgr_v_MJ,NA
 G8.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_FM,0.07065341638774601
 G8.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_MA,0.0681506492728266
 G8.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,G8,2,G,8,BORR,Control,rgr_v_AM,0.01132602475598615
@@ -2619,10 +2619,10 @@ H1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H1,3,H,1,SE
 H1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MA,0.07570327367351673
 H1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_AM,-0.06100048896504655
 H1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MJ,NA
-H1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_FM,NA
-H1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MA,0.10357239077957996
-H1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_AM,NA
-H1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MJ,NA
+H1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_FM,NA
+H1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MA,0.10357239077957996
+H1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_AM,NA
+H1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MJ,NA
 H1.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_FM,NA
 H1.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_MA,0.05608469904236532
 H1.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H1,3,H,1,SEDG,Control,rgr_v_AM,NA
@@ -2651,10 +2651,10 @@ H2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H2,3,H,2,AN
 H2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_MA,0.05448988805348229
 H2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_AM,0.06719280022093198
 H2.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_MJ,NA
-H2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_FM,NA
-H2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_MA,0.06973244507890947
-H2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_AM,0.0214790359407118
-H2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_MJ,NA
+H2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_FM,NA
+H2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_MA,0.06973244507890947
+H2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_AM,0.0214790359407118
+H2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H2,3,H,2,ANGELO,Control,rgr_v_MJ,NA
 H2.DANCAL.1,DANCAL,Danthonia californica,Native,Grass,Native,CalFlora,H2,3,H,2,ANGELO,Control,rgr_v_FM,NA
 H2.DANCAL.1,DANCAL,Danthonia californica,Native,Grass,Native,CalFlora,H2,3,H,2,ANGELO,Control,rgr_v_MA,NA
 H2.DANCAL.1,DANCAL,Danthonia californica,Native,Grass,Native,CalFlora,H2,3,H,2,ANGELO,Control,rgr_v_AM,NA
@@ -2703,10 +2703,10 @@ H4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H4,3,H,4,MC
 H4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MA,0.05765133190164455
 H4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_AM,0.10823910553151556
 H4.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MJ,NA
-H4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_FM,NA
-H4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MA,0.08647224600530709
-H4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_AM,NA
-H4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MJ,NA
+H4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_FM,NA
+H4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MA,0.08647224600530709
+H4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_AM,NA
+H4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MJ,NA
 H4.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_FM,NA
 H4.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_MA,0.04072740158221979
 H4.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H4,3,H,4,MCL,Control,rgr_v_AM,NA
@@ -2739,10 +2739,10 @@ H5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H5,3,H,5,BO
 H5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_MA,0.10380552382721692
 H5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_AM,0.07734143232585972
 H5.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_MJ,NA
-H5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_FM,NA
-H5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_MA,0.0893498621761383
-H5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_AM,NA
-H5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_MJ,NA
+H5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_FM,NA
+H5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_MA,0.0893498621761383
+H5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_AM,NA
+H5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H5,3,H,5,BORR,Control,rgr_v_MJ,NA
 H5.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H5,3,H,5,BORR,Control,rgr_v_FM,0.08982010257699304
 H5.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H5,3,H,5,BORR,Control,rgr_v_MA,0.07961959122753605
 H5.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,H5,3,H,5,BORR,Control,rgr_v_AM,0.05221488995258851
@@ -2771,10 +2771,10 @@ H6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H6,3,H,6,AN
 H6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_MA,0.04938688510583962
 H6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_AM,0.08153169016745974
 H6.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_MJ,NA
-H6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_FM,NA
-H6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_MA,0.04570516696339535
-H6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_AM,0.06881965237359004
-H6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_MJ,NA
+H6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_FM,NA
+H6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_MA,0.04570516696339535
+H6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_AM,0.06881965237359004
+H6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H6,3,H,6,ANGELO,Control,rgr_v_MJ,NA
 H6.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,H6,3,H,6,ANGELO,Control,rgr_v_FM,0.03516916254830946
 H6.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,H6,3,H,6,ANGELO,Control,rgr_v_MA,0.13833423182008417
 H6.ESCCAL.1,ESCCAL,Eschscholzia californica,Native,Forb,Native,CalFlora,H6,3,H,6,ANGELO,Control,rgr_v_AM,0.01078631765111196
@@ -2791,10 +2791,10 @@ H7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MC
 H7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MA,0.0340736047584182
 H7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_AM,0.11261800735032368
 H7.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MJ,NA
-H7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_FM,NA
-H7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MA,0.1182505540681947
-H7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_AM,NA
-H7.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MJ,NA
+H7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_FM,NA
+H7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MA,0.1182505540681947
+H7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_AM,NA
+H7.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MJ,NA
 H7.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_FM,NA
 H7.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_MA,0.04884858443041768
 H7.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H7,3,H,7,MCL,Control,rgr_v_AM,NA
@@ -2831,10 +2831,10 @@ H8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H8,3,H,8,SE
 H8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MA,0.0735913222450916
 H8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_AM,-0.03451097977075321
 H8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MJ,NA
-H8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_FM,NA
-H8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MA,0.08441321982080112
-H8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_AM,NA
-H8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MJ,NA
+H8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_FM,NA
+H8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MA,0.08441321982080112
+H8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_AM,NA
+H8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MJ,NA
 H8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_FM,NA
 H8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_MA,0.06099645934716463
 H8.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,H8,3,H,8,SEDG,Control,rgr_v_AM,NA
@@ -2863,10 +2863,10 @@ H8.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,H8,3,H,8,SEDG,Cont
 H8.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,H8,3,H,8,SEDG,Control,rgr_v_MA,0.05813734655830074
 H8.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,H8,3,H,8,SEDG,Control,rgr_v_AM,0.05798406226306579
 H8.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,H8,3,H,8,SEDG,Control,rgr_v_MJ,-0.02293887773954113
-I1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_FM,NA
-I1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_MA,0.1037736601354642
-I1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_AM,NA
-I1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_MJ,NA
+I1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_FM,NA
+I1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_MA,0.1037736601354642
+I1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_AM,NA
+I1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I1,4,I,1,BORR,Drought,rgr_v_MJ,NA
 I1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I1,4,I,1,BORR,Drought,rgr_v_FM,0.08376900364717742
 I1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I1,4,I,1,BORR,Drought,rgr_v_MA,0.05302437258091402
 I1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I1,4,I,1,BORR,Drought,rgr_v_AM,0.01516452392186403
@@ -2927,14 +2927,14 @@ I3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,I3,4,I,3,WWP
 I3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,I3,4,I,3,WWP,Drought,rgr_v_MA,0.06084038380853987
 I3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,I3,4,I,3,WWP,Drought,rgr_v_AM,NA
 I3.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,I3,4,I,3,WWP,Drought,rgr_v_MJ,NA
-I3.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,I3,4,I,3,WWP,Drought,rgr_v_FM,NA
-I3.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,I3,4,I,3,WWP,Drought,rgr_v_MA,NA
-I3.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,I3,4,I,3,WWP,Drought,rgr_v_AM,NA
-I3.LUPSUC.1,LUPSUC,NA,NA,NA,NA,NA,I3,4,I,3,WWP,Drought,rgr_v_MJ,NA
-I4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_FM,NA
-I4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_MA,0.09706278568717594
-I4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_AM,NA
-I4.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_MJ,NA
+I3.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_FM,NA
+I3.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_MA,NA
+I3.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_AM,NA
+I3.LUPSUC.1,LUPSUC,Lupinus succulentus,Native,Forb,Native,CalFlora,I3,4,I,3,WWP,Drought,rgr_v_MJ,NA
+I4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_FM,NA
+I4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_MA,0.09706278568717594
+I4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_AM,NA
+I4.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I4,4,I,4,BORR,Drought,rgr_v_MJ,NA
 I4.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I4,4,I,4,BORR,Drought,rgr_v_FM,0.07957164493210324
 I4.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I4,4,I,4,BORR,Drought,rgr_v_MA,0.10150144381774938
 I4.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I4,4,I,4,BORR,Drought,rgr_v_AM,0.01596229777810237
@@ -2971,10 +2971,10 @@ I5.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I5,4,I
 I5.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I5,4,I,5,ANGELO,Drought,rgr_v_MA,0.02292900411530339
 I5.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I5,4,I,5,ANGELO,Drought,rgr_v_AM,0.01895483982182722
 I5.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I5,4,I,5,ANGELO,Drought,rgr_v_MJ,NA
-I5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_FM,NA
-I5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_MA,0.07196088569781335
-I5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_AM,NA
-I5.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_MJ,NA
+I5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_FM,NA
+I5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_MA,0.07196088569781335
+I5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_AM,NA
+I5.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I5,4,I,5,ANGELO,Drought,rgr_v_MJ,NA
 I5.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I5,4,I,5,ANGELO,Drought,rgr_v_FM,0.12247743780817329
 I5.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I5,4,I,5,ANGELO,Drought,rgr_v_MA,0.08102534288060144
 I5.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I5,4,I,5,ANGELO,Drought,rgr_v_AM,NA
@@ -2995,10 +2995,10 @@ I6.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I6,4,I
 I6.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I6,4,I,6,ANGELO,Drought,rgr_v_MA,0.05809897683528744
 I6.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I6,4,I,6,ANGELO,Drought,rgr_v_AM,0.09778866149705376
 I6.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I6,4,I,6,ANGELO,Drought,rgr_v_MJ,NA
-I6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_FM,NA
-I6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_MA,0.06659290767039859
-I6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_AM,0.08970373198386766
-I6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_MJ,NA
+I6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_FM,NA
+I6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_MA,0.06659290767039859
+I6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_AM,0.08970373198386766
+I6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I6,4,I,6,ANGELO,Drought,rgr_v_MJ,NA
 I6.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I6,4,I,6,ANGELO,Drought,rgr_v_FM,0.10148505691881188
 I6.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I6,4,I,6,ANGELO,Drought,rgr_v_MA,0.11917168962618643
 I6.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,I6,4,I,6,ANGELO,Drought,rgr_v_AM,NA
@@ -3035,10 +3035,10 @@ I8.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I8,4,I
 I8.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I8,4,I,8,ANGELO,Drought,rgr_v_MA,0.0761579910891345
 I8.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I8,4,I,8,ANGELO,Drought,rgr_v_AM,0.02252275127557389
 I8.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,I8,4,I,8,ANGELO,Drought,rgr_v_MJ,NA
-I8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_FM,NA
-I8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_MA,0.07537763254928981
-I8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_AM,NA
-I8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_MJ,NA
+I8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_FM,NA
+I8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_MA,0.07537763254928981
+I8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_AM,NA
+I8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,I8,4,I,8,ANGELO,Drought,rgr_v_MJ,NA
 I8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,I8,4,I,8,ANGELO,Drought,rgr_v_FM,0.09326676332487248
 I8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,I8,4,I,8,ANGELO,Drought,rgr_v_MA,0.09555068473579947
 I8.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,I8,4,I,8,ANGELO,Drought,rgr_v_AM,0.07968061752136237
@@ -3063,10 +3063,10 @@ J1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J1,5,J,1,BO
 J1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_MA,0.12869058275719397
 J1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_AM,0.03322169991274459
 J1.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_MJ,NA
-J1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_FM,NA
-J1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_MA,0.08790989237037186
-J1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_AM,NA
-J1.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_MJ,NA
+J1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_FM,NA
+J1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_MA,0.08790989237037186
+J1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_AM,NA
+J1.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J1,5,J,1,BORR,Drought,rgr_v_MJ,NA
 J1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,J1,5,J,1,BORR,Drought,rgr_v_FM,0.0356389169555946
 J1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,J1,5,J,1,BORR,Drought,rgr_v_MA,0.10049356744783726
 J1.DAUPUS.1,DAUPUS,Daucus pusillus,Native,Forb,Native,CalFlora,J1,5,J,1,BORR,Drought,rgr_v_AM,0.01700102901509205
@@ -3099,10 +3099,10 @@ J2.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,J2,5,J
 J2.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,J2,5,J,2,ANGELO,Drought,rgr_v_MA,0.07507595087386756
 J2.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,J2,5,J,2,ANGELO,Drought,rgr_v_AM,0.03571486332495805
 J2.AIRCAR.1,AIRCAR,Aira caryophyllea,Non-native,Grass,Non-native,CalFlora,J2,5,J,2,ANGELO,Drought,rgr_v_MJ,NA
-J2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_FM,NA
-J2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_MA,0.08179492318996687
-J2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_AM,NA
-J2.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_MJ,NA
+J2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_FM,NA
+J2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_MA,0.08179492318996687
+J2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_AM,NA
+J2.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J2,5,J,2,ANGELO,Drought,rgr_v_MJ,NA
 J2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,J2,5,J,2,ANGELO,Drought,rgr_v_FM,0.10749723655597895
 J2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,J2,5,J,2,ANGELO,Drought,rgr_v_MA,0.11816108531947209
 J2.CLAPUR.1,CLAPUR,Clarkia purpurea,Native,Forb,Native,CalFlora,J2,5,J,2,ANGELO,Drought,rgr_v_AM,0.00785721557153879
@@ -3127,10 +3127,10 @@ J3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J3,5,J,3,MC
 J3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MA,0.0992357138583371
 J3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_AM,NA
 J3.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MJ,NA
-J3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_FM,NA
-J3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MA,0.05872407426660223
-J3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_AM,NA
-J3.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MJ,NA
+J3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_FM,NA
+J3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MA,0.05872407426660223
+J3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_AM,NA
+J3.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MJ,NA
 J3.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_FM,0.00671323134925351
 J3.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_MA,0.05579777873366937
 J3.ELYCAP.1,ELYCAP,Elymus caput-medusae,Non-native,Grass,High,Cal IPC,J3,5,J,3,MCL,Drought,rgr_v_AM,0.09577639949252743
@@ -3179,10 +3179,10 @@ J5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,J5,5,J,5,SEDG,Drou
 J5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,J5,5,J,5,SEDG,Drought,rgr_v_MA,0.05085801306052433
 J5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,J5,5,J,5,SEDG,Drought,rgr_v_AM,0.0313190742123842
 J5.STIPUL.1,STIPUL,Stipa pulchra,Native,Grass,Native,CalFlora,J5,5,J,5,SEDG,Drought,rgr_v_MJ,0.1020000373574037
-J6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_FM,NA
-J6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_MA,0.0877067482926969
-J6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_AM,NA
-J6.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_MJ,NA
+J6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_FM,NA
+J6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_MA,0.0877067482926969
+J6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_AM,NA
+J6.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_MJ,NA
 J6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_FM,NA
 J6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_MA,0.0810050906440852
 J6.BROMAD.1,BROMAD,Bromus madritensis,Non-native,Grass,High,Cal IPC,J6,5,J,6,MCL,Drought,rgr_v_AM,NA
@@ -3231,10 +3231,10 @@ J8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J8,5,J,8,SE
 J8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_MA,0.07142091678728846
 J8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_AM,-0.07454787394985521
 J8.BRODIA.1,BRODIA,Bromus diandrus,Non-native,Grass,Moderate,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_MJ,NA
-J8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_FM,NA
-J8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_MA,0.07195578415606393
-J8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_AM,NA
-J8.BROHOR.1,BROHOR,Bromus hordeaceaus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_MJ,NA
+J8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_FM,NA
+J8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_MA,0.07195578415606393
+J8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_AM,NA
+J8.BROHOR.1,BROHOR,Bromus hordeaceus,Non-native,Grass,Limited,Cal IPC,J8,5,J,8,SEDG,Drought,rgr_v_MJ,NA
 J8.CORFIL.1,CORFIL,Corethrogyne filaginafolia,Native,Forb,Native,CalFlora,J8,5,J,8,SEDG,Drought,rgr_v_FM,0.05821148930427368
 J8.CORFIL.1,CORFIL,Corethrogyne filaginafolia,Native,Forb,Native,CalFlora,J8,5,J,8,SEDG,Drought,rgr_v_MA,0.0697997569220967
 J8.CORFIL.1,CORFIL,Corethrogyne filaginafolia,Native,Forb,Native,CalFlora,J8,5,J,8,SEDG,Drought,rgr_v_AM,NA

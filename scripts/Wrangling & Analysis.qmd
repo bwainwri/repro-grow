@@ -89,6 +89,8 @@ library(influence.ME)
 # install.packages("MuMIn")
 library(MuMIn)
 library(ggeffects)
+
+update.packages(ask = FALSE)
 ```
 
 ## Soil Sites
@@ -266,7 +268,19 @@ summary_data <- sm %>%
     y_offset = 1 + (row - (n + 1) / 2) * 0.10
   )
 
-  
+sm %>%
+  filter(Site %in% c("OTL-Drought", "OTL-Control")) %>%
+  filter(!is.na(sm)) %>%
+ # group_by(Site) %>%
+  summarise(
+    mean  = mean(sm),
+    min   = min(sm),
+    max   = max(sm),
+    range = max - min,
+    se   = sd(sm) / sqrt(n())
+  ) 
+
+
 # Plot
 ggplot(summary_data, aes(
   x     = Mean,
@@ -774,6 +788,7 @@ repro_full <- repro_full %>%
 rm(repro,repro_narm)
 ```
 Checked for outliers
+
 ```{r}
 #| eval: false
 #| echo: false
@@ -784,7 +799,8 @@ repro_outliers_vg <- repro_full %>%
            Population) %>% 
   mutate(vg_avg = mean(Veg_Mass, na.rm = TRUE),
         vg_sd = sd(Veg_Mass, na.rm = TRUE)) %>% 
-  select(Plant_ID,
+  select(
+         Plant_ID,
          Sp_Code,
          Population,
          Veg_Mass,
@@ -838,14 +854,33 @@ repro_avgs_fl <- repro_outliers_fl %>%
   group_by(Sp_Code,
            Population) %>% 
   mutate(fl_avg = mean(Flower_Mass_g, na.rm = TRUE),
-            fl_sd = sd(Flower_Mass_g, na.rm = TRUE)) %>% 
-  select(Plant_ID,
+            fl_sd = sd(Flower_Mass_g, na.rm = TRUE)) |> 
+  select(
+    #Plant_ID,
          Sp_Code,
          Population,
-         Flower,
-         Flower_Mass_g,
+    #     Flower,
+    #     Flower_Mass_g,
          fl_avg,
-         fl_sd)
+         fl_sd) |> 
+      distinct()
+
+repro_n <- repro_outliers_fl |> 
+    group_by(Sp_Code,
+           Population) |> 
+  summarise(fl_n = n()) 
+
+repro_avgs_fl_n <- left_join(repro_avgs_fl, repro_n, by=join_by("Sp_Code","Population"))
+repro_avgs_fl_n_spp <- left_join(repro_avgs_fl_n, spp, by=join_by("Sp_Code"))
+flower_supp <- repro_avgs_fl_n_spp |> 
+  select(
+    Scientific_Name,
+    Population,
+    fl_avg,
+    fl_sd,
+    fl_n
+  )
+write_csv(flower_supp, here::here("data/flower_supp.csv"))
 
 # remove any rows with NAs
 repro_avgs_fl <- repro_avgs_fl[complete.cases(repro_avgs_fl),]
@@ -1362,7 +1397,9 @@ ggplot(summary_data, aes(
   #  size        = 3.5,
   #  show.legend = FALSE
   #) +
-  scale_fill_viridis_d(option = "cividis") +
+  scale_fill_viridis_d(
+    #option = "cividis"
+    ) +
   scale_y_continuous(
     expand = expansion(mult = c(0, 0.05))  # starts at 0, small padding at top
   ) +
@@ -2886,8 +2923,6 @@ One predictive variable of allometric slope might be relative growth rate timing
 ### Explore RGR
 
 ```{r}
-#| eval: false
-
 # parse out plant ID for species, plot, Population
 plots <- read_csv(here::here("data/Plot_info.csv"))
 str(plots)
@@ -3882,7 +3917,7 @@ LMA <- full_join(lf_area,mass_a, by = join_by(Plant_ID, Sp_Code == Sp_Code))
 # LMA is measured in g/m^2
 
 LMA$area_m2 <- LMA$total.leaf.area/10000
-LMA$lma_g_m2 <- LMA$area_m2/LMA$Dry_leaf_mass_g
+LMA$lma_g_m2 <- LMA$Dry_leaf_mass_g/LMA$area_m2
 
 summary(LMA)
 LMA[which(is.na(LMA$Dry_leaf_mass_g)),"Plant_ID"]
@@ -4542,7 +4577,6 @@ rm(cn
 
 ```
 
-This code creates averages for each species x population and imputates them into missing rows
 ```{r}
 ## not sure how best to fill in gaps
 # 301 total incomplete cases
@@ -4730,7 +4764,6 @@ ggsave(here::here("figs/pca_spp.jpg"))
 
 
 ```
-
 
 Now try reducing to species x population and only using slope and intercept. 
 
@@ -5250,7 +5283,7 @@ ann     <- paste0("r = ", r_val
 
 ggplot(analysis_df_plus, aes(x = ai_sc, y = PC3)) +
   geom_point(
-    color = "#2a78d6",
+    color = viridis::viridis(1),
     alpha = 0.50,
     size  = 1.8,
     shape = 16
@@ -5258,8 +5291,8 @@ ggplot(analysis_df_plus, aes(x = ai_sc, y = PC3)) +
   geom_smooth(
     method    = "lm",
     se        = TRUE,
-    color     = "#1c5cab",
-    fill      = "#2a78d6",
+    color     = viridis::viridis(1),
+    fill      = viridis::viridis(1),
     alpha     = 0.15,
     linewidth = 0.9
   ) +
@@ -5268,8 +5301,7 @@ ggplot(analysis_df_plus, aes(x = ai_sc, y = PC3)) +
     x        = Inf, y = Inf,
     label    = ann,
     hjust    = 1.1, vjust = 1.5,
-    size     = 3.8,
-    color    = "#52514e"
+    size     = 3.8
   ) +
   labs(
     x        = "Aridity index (scaled)",
@@ -5277,12 +5309,10 @@ ggplot(analysis_df_plus, aes(x = ai_sc, y = PC3)) +
   ) +
   theme_minimal(base_size = 13) +
   theme(
-    axis.title       = element_text(color = "#52514e"),
-    axis.text        = element_text(color = "#898781"),
-    panel.grid.major = element_line(color = "#e1e0d9", linewidth = 0.4),
+    panel.grid.major = element_line( linewidth = 0.4),
     panel.grid.minor = element_blank(),
-    plot.background  = element_rect(fill = "#fcfcfb", color = NA),
-    panel.background = element_rect(fill = "#fcfcfb", color = NA)
+    plot.background  = element_rect(color = NA),
+    panel.background = element_rect(color = NA)
   )
 
 ggsave(here::here("figs/PC3_ai_corr.jpg"), width = 7, height = 4)
@@ -5313,8 +5343,10 @@ analysis_df_plus %>%
   facet_wrap(~ confounder,
              scales   = "free_x",
              labeller = labeller(confounder = confounder_labels)) +
+  scale_fill_viridis_d() +
   labs(y = "PC3", x = NULL) +
-  theme_bw() + theme(legend.position = "none")
+  theme_bw() +
+  theme(legend.position = "none")
 
 ggsave(here::here("figs/confounding graph.jpg"), width = 7, height = 4)
 
@@ -5440,12 +5472,12 @@ p_main <- ggplot() +
   scale_color_viridis_c(
     direction = -1,
     name = "PC3",
-    option = "plasma"
+  #  option = "plasma"
   ) +
   scale_fill_viridis_c(
     direction = -1,
     name = "PC3",
-    option = "plasma",
+  #  option = "plasma",
     guide = "none"   # prevents duplicate legend
   ) +
    annotate(
