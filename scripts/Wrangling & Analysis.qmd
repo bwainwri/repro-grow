@@ -327,7 +327,6 @@ ggsave(here::here("figs/soil_moisture.jpg"), height = 3.5, width = 7)
 
 ```
 
-
 ## CA Map and Plant Comp
 
 Make a map of California with the inside of the boundary as a heat map of an aridity index. Then add five pie charts of plant composition.
@@ -853,15 +852,15 @@ str(repro_outliers_fl)
 repro_avgs_fl <- repro_outliers_fl %>% 
   group_by(Sp_Code,
            Population) %>% 
-  mutate(fl_avg = mean(Flower_Mass_g, na.rm = TRUE),
-            fl_sd = sd(Flower_Mass_g, na.rm = TRUE)) |> 
+  mutate(fl_avg_mg = mean(Flower_Mass_g*1000, na.rm = TRUE),
+            fl_sd = sd(Flower_Mass_g*1000, na.rm = TRUE)) |> 
   select(
     #Plant_ID,
          Sp_Code,
          Population,
     #     Flower,
     #     Flower_Mass_g,
-         fl_avg,
+         fl_avg_mg,
          fl_sd) |> 
       distinct()
 
@@ -876,7 +875,7 @@ flower_supp <- repro_avgs_fl_n_spp |>
   select(
     Scientific_Name,
     Population,
-    fl_avg,
+    fl_avg_mg,
     fl_sd,
     fl_n
   )
@@ -2006,6 +2005,24 @@ mxr2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2 + ai_sc +
               REML = FALSE,
               data = repro_grass)
 
+mxr2xa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*Rating_2*ai_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = repro_grass)
+
+mxa_r2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ai_sc + Rating_2 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = repro_grass)
+
+mxa_r <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ai_sc + Rating +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = repro_grass)
+
 m_r2_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + Rating_2 + ai_sc +
               (1 | Scientific_Name) +
               (1 | Plot),
@@ -2151,8 +2168,11 @@ ICtab(mV
       , m_r2
       , mxrxa
       , mxr_a
-      , m_r_a 
+      , mxr2xa
       , mxr2_a
+      , mxa_r2
+      , mxa_r
+      , m_r_a 
       , m_r2_a
       , mxa
       , m_a)
@@ -2162,10 +2182,10 @@ ICtab(mV
 library(MuMIn)
 
 # Collect your top models in a list
-top_models <- list(mxr2_a, m_a, m_r2_a, mxa)
+top_models <- list(mxr2xa, mxr2_a, m_a, m_r2_a)
 
 # AIC weights
-aictab <- model.sel(mxr2_a, m_a, m_r2_a, mxa)
+aictab <- model.sel(mxr2xa, mxr2_a, m_a, m_r2_a)
 print(aictab)   # shows weight, cumulative weight, evidence ratios
 
 # Model averaging across the top set
@@ -2687,7 +2707,7 @@ First read in all the traits we need and clean them up
 
 -   Relative Growth Rate (leaf, height, volume)
 -   Photosynthetic Rate
--   Leaf Mass Area
+-   Specific Leaf Area
 -   Leaf Area
 -   WUE instantaneous
 -   WUE intrinsic
@@ -3613,7 +3633,7 @@ p
 
 At some point I need to do a correlation table with all the traits.
 
-## Leaf Mass Area
+## Specific Leaf Area
 ```{r}
 #| eval: false
 #| echo: false
@@ -3913,66 +3933,67 @@ join_check %>% filter(is.na(Dry_leaf_mass_g))
 str(lf_area)
 str(mass_a)
 
-LMA <- full_join(lf_area,mass_a, by = join_by(Plant_ID, Sp_Code == Sp_Code))
+SLA <- full_join(lf_area,mass_a, by = join_by(Plant_ID, Sp_Code == Sp_Code))
 # LMA is measured in g/m^2
+# SLA is measured in m^2/g
 
-LMA$area_m2 <- LMA$total.leaf.area/10000
-LMA$lma_g_m2 <- LMA$Dry_leaf_mass_g/LMA$area_m2
+SLA$area_m2 <- SLA$total.leaf.area/10000
+SLA$sla_m2_g <- SLA$area_m2/SLA$Dry_leaf_mass_g
 
-summary(LMA)
-LMA[which(is.na(LMA$Dry_leaf_mass_g)),"Plant_ID"]
-LMA[which(is.na(LMA$total.leaf.area)),"Plant_ID"]
+summary(SLA)
+SLA[which(is.na(SLA$Dry_leaf_mass_g)),"Plant_ID"]
+SLA[which(is.na(SLA$total.leaf.area)),"Plant_ID"]
 # interpolate LMA based on spp x population averages
 # First make sure they are NA so they don't effect averages
-LMA$lma_g_m2[which(LMA$Plant_ID == "H1.AVEBAR.2")] <- NA
-LMA$lma_g_m2[which(LMA$Plant_ID == "H3.BRODIA.2")] <- NA
-LMA$lma_g_m2[which(LMA$Plant_ID == "G8.VICSAT.2")] <- NA
+SLA$sla_m2_g[which(SLA$Plant_ID == "H1.AVEBAR.2")] <- NA
+SLA$sla_m2_g[which(SLA$Plant_ID == "H3.BRODIA.2")] <- NA
+SLA$sla_m2_g[which(SLA$Plant_ID == "G8.VICSAT.2")] <- NA
 # H1.AVEBAR.2 area
 # H3.BRODIA.2 Mass
 # G8.VICSAT.2 area
-LMA[which(is.na(LMA$lma_g_m2)),"Plant_ID"]
+SLA[which(is.na(SLA$sla_m2_g)),"Plant_ID"]
 
 # merge with plot and species info
-LMA$Plot <- substr(LMA$Plant_ID,1,2)
-LMA2 <- left_join(LMA,plots, by = join_by(Plot))
-LMA <- left_join(LMA2,spp, by = join_by(Sp_Code))
+SLA$Plot <- substr(SLA$Plant_ID,1,2)
+SLA2 <- left_join(SLA,plots, by = join_by(Plot))
+SLA <- left_join(SLA2,spp, by = join_by(Sp_Code))
 
-pop_spp_avg <- LMA %>% 
+pop_spp_avg <- SLA %>% 
   group_by(Sp_Code,Population) %>% 
-  summarise(avg_lma = mean(lma_g_m2,na.rm = TRUE))
+  summarise(avg_sla = mean(sla_m2_g,na.rm = TRUE))
 
-pop <- LMA[which(LMA$Plant_ID == "H1.AVEBAR.2"),"Population"]
-avg <- pop_spp_avg[which(pop_spp_avg$Sp_Code == "AVEBAR" & pop_spp_avg$Population == "SEDG"),"avg_lma"]
-LMA[which(LMA$Plant_ID == "H1.AVEBAR.2"),"lma_g_m2"] <- avg
+pop <- SLA[which(SLA$Plant_ID == "H1.AVEBAR.2"),"Population"]
+avg <- pop_spp_avg[which(pop_spp_avg$Sp_Code == "AVEBAR" & pop_spp_avg$Population == "SEDG"),"avg_sla"]
+SLA[which(SLA$Plant_ID == "H1.AVEBAR.2"),"sla_m2_g"] <- avg
 
-pop <- LMA[which(LMA$Plant_ID == "H3.BRODIA.2"),"Population"]
-avg <- pop_spp_avg[which(pop_spp_avg$Sp_Code == "BRODIA" & pop_spp_avg$Population == "WWP"),"avg_lma"]
-LMA[which(LMA$Plant_ID == "H3.BRODIA.2"),"lma_g_m2"] <- avg
+pop <- SLA[which(SLA$Plant_ID == "H3.BRODIA.2"),"Population"]
+avg <- pop_spp_avg[which(pop_spp_avg$Sp_Code == "BRODIA" & pop_spp_avg$Population == "WWP"),"avg_sla"]
+SLA[which(SLA$Plant_ID == "H3.BRODIA.2"),"sla_m2_g"] <- avg
 
-pop <- LMA[which(LMA$Plant_ID == "G8.VICSAT.2"),"Population"]
-avg <- pop_spp_avg[which(pop_spp_avg$Sp_Code == "VICSAT" & pop_spp_avg$Population == "BORR"),"avg_lma"]
-LMA[which(LMA$Plant_ID == "G8.VICSAT.2"),"lma_g_m2"] <- avg
+pop <- SLA[which(SLA$Plant_ID == "G8.VICSAT.2"),"Population"]
+avg <- pop_spp_avg[which(pop_spp_avg$Sp_Code == "VICSAT" & pop_spp_avg$Population == "BORR"),"avg_sla"]
+SLA[which(SLA$Plant_ID == "G8.VICSAT.2"),"sla_m2_g"] <- avg
 
-LMA[which(is.na(LMA$lma_g_m2)),"Plant_ID"]
+SLA[which(is.na(SLA$sla_m2_g)),"Plant_ID"]
 
 # Check for duplicates
-LMA[which(duplicated(LMA$Plant_ID)),]
+SLA[which(duplicated(SLA$Plant_ID)),]
 
 
 ```
 
-### Explore LMA
+### Explore SLA
 ```{r}
 #| warning: false
-summary(LMA)
+summary(SLA)
 # okay some things are way off with WUE, and others -- will need to deal with outliers at some point
 
-ggplot(LMA, aes(x=Sp_Code, y=lma_g_m2)) +
+ggplot(SLA, aes(x=Sp_Code, y=sla_m2_g)) +
   geom_violin() + stat_summary(fun.data=mean_sdl, mult=1, 
                  geom="pointrange", color="red") + theme(axis.text.x = element_text(angle=90,hjust = 1, size=14, color="black") )
 
 
-ggplot(LMA, aes(x=Rating, y=lma_g_m2)) +
+ggplot(SLA, aes(x=Rating, y=sla_m2_g)) +
   geom_violin() + stat_summary(fun.data=mean_sdl, mult=1, 
                  geom="pointrange", color="red") + theme(axis.text.x = element_text(angle=90,hjust = 1, size=14, color="black") )
 
@@ -4304,7 +4325,7 @@ rgr_h
 rgr_l
 rgr_v
 licor5
-LMA
+SLA
 lf_area
 cn2
 rgr_max_h3
@@ -4393,13 +4414,13 @@ licor <- licor5 %>%
   filter(!Sp_Code %in% c("ESCCAL","DANCAL","STIPUL","CORFIL","SANBIP","MIRMUL","CLAPUR","HOLVIR")) %>%
   mutate(Plant_ID = substr(Plant_ID,1,9))
 
-str(LMA)
-lma <- LMA %>% 
+str(SLA)
+sla <- SLA %>% 
   select(
     Plant_ID,
     Sp_Code,
     Population,
-    lma_g_m2
+    sla_m2_g
   ) %>% 
   filter(!Sp_Code %in% c("ESCCAL","DANCAL","STIPUL","CORFIL","SANBIP","MIRMUL","CLAPUR","HOLVIR")) %>%
   mutate(Plant_ID = substr(Plant_ID,1,9))
@@ -4462,8 +4483,8 @@ str(full3)
 str(licor)
 full4 <- full_join(full3,licor,by=join_by(Plant_ID,Sp_Code,Population))
 
-str(lma)
-full5 <- full_join(full4,lma,by=join_by(Plant_ID,Sp_Code,Population))
+str(sla)
+full5 <- full_join(full4,sla,by=join_by(Plant_ID,Sp_Code,Population))
 
 str(lf_area)
 full6 <- full_join(full5,lf_area,by=join_by(Plant_ID,Sp_Code))
@@ -4536,9 +4557,9 @@ rm(cn
   , licor
   , licor5
   , licor5b
-  , lma
-  , LMA
-  , LMA2
+  , sla
+  , SLA
+  , SLA2
   , mass
   , mass_a
   , mxg
@@ -4600,7 +4621,7 @@ full_avgs <- full %>%
             A_adj_av = mean(A_adj_av, na.rm = TRUE),
             WUE_adj_av = mean(WUE_adj_av, na.rm = TRUE),
             gsw_adj_av = mean(gsw_adj_av, na.rm = TRUE),
-            lma_g_m2 = mean(lma_g_m2, na.rm = TRUE),
+            sla_m2_g = mean(sla_m2_g, na.rm = TRUE),
             total.leaf.area = mean(total.leaf.area, na.rm = TRUE),
             N_per = mean(N_per, na.rm = TRUE),
             CN_ratio = mean(CN_ratio, na.rm = TRUE),
@@ -4615,7 +4636,7 @@ trait_cols <- c("max_rate_ht"
                 ,"A_adj_av"
                 ,"WUE_adj_av"
                 ,"gsw_adj_av"
-                ,"lma_g_m2"
+                ,"sla_m2_g"
                 ,"total.leaf.area"
                 ,"N_per"
                 ,"CN_ratio"
@@ -4782,7 +4803,7 @@ full_collapse <- full_filled %>%
             , A_adj_av = mean(A_adj_av, na.rm = TRUE)
             , WUE_adj_av = mean(WUE_adj_av, na.rm = TRUE)
             , gsw_adj_av = mean(gsw_adj_av, na.rm = TRUE)
-            , lma_g_m2 = mean(lma_g_m2, na.rm = TRUE)
+            , sla_m2_g = mean(sla_m2_g, na.rm = TRUE)
             , total.leaf.area = mean(total.leaf.area, na.rm = TRUE)
             , N_per = mean(N_per, na.rm = TRUE)
             , CN_ratio = mean(CN_ratio, na.rm = TRUE)
@@ -4885,7 +4906,7 @@ full_collapse_anon_ltd <- full_collapse_anon %>%
     , doy
     , seed_mass
     , A_adj_av
-    , lma_g_m2
+    , sla_m2_g
   )
 
 library(mice)
@@ -4968,7 +4989,7 @@ new_names <- c(
   "Flower Date",
   "Seed Mass",
   "Photosynthetic Rate",
-  "Leaf Mass Area"
+  "Specific Leaf Area"
 )
 
 rownames(pca$rotation) <- new_names
