@@ -4785,13 +4785,14 @@ ggsave(here::here("figs/pca_spp.jpg"))
 
 
 ```
-
+### Grass PCA
 Now try reducing to species x population and only using slope and intercept. 
 
 ```{r}
 #Need slopes and intercepts from model then merge
 
 head(full_filled)
+str(full_filled)
 
 full_collapse <- full_filled %>% 
   group_by(Sp_Code,Population) %>% 
@@ -4831,16 +4832,33 @@ full_collapse[which(full_collapse$seed_mass == "NaN"), "seed_mass"] <- NA
 
 full_collapse$seed_mass
 
-full_collapse_anon <- full_collapse %>% 
+# parse out grass
+full_collapse_grass_pre <- left_join(full_collapse, spp, by=join_by("Sp_Code"))
+
+str(full_collapse_grass_pre)
+
+full_collapse_grass <- full_collapse_grass_pre %>% 
+  filter(Growth_Habit == "Grass")
+
+full_collapse_anon_grass <- full_collapse_grass |> 
   ungroup() %>% 
     select(
     !c(Sp_Code,
-       Population)
+       Population
+       , Scientific_Name
+       , Native_Status
+       , Growth_Habit
+       , Growth_2
+       , Perenniality
+       , Rating
+       , Rating_2
+       , Source
+       )
   )
 
 library(mice)
 
-imp <- mice(full_collapse_anon,
+imp <- mice(full_collapse_anon_grass,
             m = 1,
             method = "pmm",
             seed = 123)
@@ -4898,7 +4916,7 @@ str(full_collapse)
 # LMA
 # This grouping explains 68% total variation on first three axes. 50%, 20%, 18%. Highest score even when swapping alternatives
 
-full_collapse_anon_ltd <- full_collapse_anon %>% 
+full_collapse_anon_ltd_grass <- full_collapse_anon_grass %>% 
   select(
     max_rate_ht
     , h_max
@@ -4911,7 +4929,7 @@ full_collapse_anon_ltd <- full_collapse_anon %>%
 
 library(mice)
 
-imp <- mice(full_collapse_anon_ltd,
+imp <- mice(full_collapse_anon_ltd_grass,
             m = 1,
             method = "pmm",
             seed = 123)
@@ -4946,9 +4964,9 @@ pca_scores <- as.data.frame(pca$x)
 pca_scores <- pca_scores[, 1:3]  # example: PC1–PC3
 
 pca_scores <- as.data.frame(pca$x)
-pca_scores$Sp_Code <- full_collapse$Sp_Code   
+pca_scores$Sp_Code <- full_collapse_grass$Sp_Code   
 # Add grouping variable
-pca_scores$Population <- full_collapse$Population
+pca_scores$Population <- full_collapse_grass$Population
 pca_scores_2 <- left_join(pca_scores,spp, by=join_by("Sp_Code"))
 
 # Install devtools if needed
@@ -5009,7 +5027,7 @@ p$layers[[2]]$aes_params$alpha <- 0.3
 
 p + theme_classic()
 
-ggsave(here::here("figs/base_pca.jpg"))
+ggsave(here::here("figs/base_pca_grass.jpg"))
 
 # Facet wrap four PCA graphs to show that it was a good idea to use grass v forbs
 
@@ -5030,7 +5048,8 @@ ggsave(here::here("figs/combined_pca.jpg"))
 # use PCs to model fl_mass~veg mass
 # Need to merge PCs with repro_fill_hi_narm
 
-analysis_df <- repro_fill_hi_n_narm %>%
+analysis_df_grass <- repro_fill_hi_n_narm %>%
+  filter(Growth_Habit == "Grass") |> 
   left_join(pca_scores_2, by = c("Sp_Code"
                                  , "Population"
                                  , "Scientific_Name"
@@ -5046,7 +5065,7 @@ ht_plus <- ht %>%
 rgrh_plus <- rgrh %>% 
   mutate(Plant_ID = paste0(Plant_ID,".1"))
 
-analysis_df_plus <- analysis_df %>% 
+analysis_df_plus_grass <- analysis_df_grass %>% 
   left_join(seed_a, by = c("Sp_Code","Population")) %>% 
   left_join(rgrh_plus, by = c("Plant_ID")) %>% 
   left_join(ht_plus, by = c("Plant_ID", "Sp_Code"))
@@ -5057,59 +5076,80 @@ analysis_df_plus <- analysis_df %>%
 # include growth form with raw variables
 # include population
 
-analysis_df_plus$seed_mass_sc <- scale(analysis_df_plus$seed_mass, center = TRUE, scale = TRUE)
-analysis_df_plus$max_rate_ht_sc <- scale(analysis_df_plus$max_rate_ht, center = TRUE, scale = TRUE)
-analysis_df_plus$h_max_sc <- scale(analysis_df_plus$h_max, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$seed_mass_sc <- scale(analysis_df_plus_grass$seed_mass, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$max_rate_ht_sc <- scale(analysis_df_plus_grass$max_rate_ht, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$h_max_sc <- scale(analysis_df_plus_grass$h_max, center = TRUE, scale = TRUE)
 
 m_1_2_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 + PC3 +
               (1 | Scientific_Name) +
               (1 | Plot),
               REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
+
+m_1_2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_grass)
+
+m_1_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC3 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_grass)
+
+m_2_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 + PC3 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_grass)
 
 mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
               (1 | Scientific_Name) +
               (1 | Plot),
            REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 m_1 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 mx1 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC1 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 m_2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 mx2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC2 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 m_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 mx3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC3 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
 ICtab(m_1_2_3
+      , m_1_2
+      , m_1_3
+      , m_2_3
       , mV
       , m_1
       , mx1
@@ -5132,9 +5172,13 @@ anova(m_3, mx3)
 
 # TRying to remember why 1|Shelter vs 1|Plot
 # Fit your population aridity model with (1|Plot)
-m_aridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln * ai_sc + 
+mxaridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln * ai_sc + 
                     (1|Scientific_Name) + (1|Plot),
-                  data = analysis_df_plus, REML = TRUE)
+                  data = analysis_df_plus_grass, REML = TRUE)
+
+m_aridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + 
+                    (1|Scientific_Name) + (1|Plot),
+                  data = analysis_df_plus_grass, REML = TRUE)
 
 isSingular(m_aridity)   # TRUE means plot variance collapsed to ~0
 VarCorr(m_aridity)      # look at the Plot variance estimate
@@ -5144,127 +5188,477 @@ mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
               (1 | Scientific_Name) +
               (1 | Plot),
            REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_grass)
 
-# ln(R) ~ ln(V) + height
-m_h <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + h_max_sc +
+ICtab(
+  mV
+  , mxaridity
+  , m_aridity
+  , m_1_2
+  , m_1_2_3
+  , m_2_3
+  , m_2
+  , m_1
+)
+
+library(MuMIn)
+
+# Collect your top models in a list
+top_models <- list(m_1_2, m_1_2_3, m_2_3, m_2)
+
+# AIC weights
+aictab <- model.sel(m_1_2, m_1_2_3, m_2_3, m_2)
+print(aictab)   # shows weight, cumulative weight, evidence ratios
+
+# Model averaging across the top set
+avg <- model.avg(aictab)
+summary(avg)    # full vs. conditional averaged coefficients + CIs
+
+?model.avg
+
+lrtest(mV,m_2)
+lrtest(m_2, m_1_2)
+lrtest(m_2, m_2_3)
+lrtest(m_1_2,m_1_2_3)
+lrtest(m_2_3,m_1_2_3)
+
+## Stop here for grasses##
+```
+### Forb PCA
+Now try reducing to species x population and only using slope and intercept. 
+
+```{r}
+#Need slopes and intercepts from model then merge
+
+head(full_filled)
+str(full_filled)
+
+full_collapse <- full_filled %>% 
+  group_by(Sp_Code,Population) %>% 
+  summarise(Flower_Count = mean(Flower_Count, na.rm = TRUE)
+            , fl_average = mean(fl_average, na.rm = TRUE)
+            , max_rate_ht = mean(max_rate_ht, na.rm = TRUE)
+            , max_rate_lf = mean(max_rate_lf, na.rm = TRUE)
+            , max_rate_vol = mean(max_rate_vol, na.rm = TRUE)
+            , A_adj_av = mean(A_adj_av, na.rm = TRUE)
+            , WUE_adj_av = mean(WUE_adj_av, na.rm = TRUE)
+            , gsw_adj_av = mean(gsw_adj_av, na.rm = TRUE)
+            , sla_m2_g = mean(sla_m2_g, na.rm = TRUE)
+            , total.leaf.area = mean(total.leaf.area, na.rm = TRUE)
+            , N_per = mean(N_per, na.rm = TRUE)
+            , CN_ratio = mean(CN_ratio, na.rm = TRUE)
+            , iWUE = mean(iWUE, na.rm = TRUE)
+            , h_max = mean(h_max, na.rm = TRUE)
+            , doy = mean(doy, na.rm = TRUE)
+            , seed_mass = mean(seed_mass, na.rm = TRUE)
+    
+  )
+
+# convert NaN to NAs
+full_collapse[which(full_collapse$N_per == "NaN"), "N_per"] <- NA
+
+full_collapse$N_per
+
+full_collapse[which(full_collapse$CN_ratio == "NaN"), "CN_ratio"] <- NA
+
+full_collapse$CN_ratio
+
+full_collapse[which(full_collapse$iWUE == "NaN"), "iWUE"] <- NA
+
+full_collapse$iWUE
+
+full_collapse[which(full_collapse$seed_mass == "NaN"), "seed_mass"] <- NA
+
+full_collapse$seed_mass
+
+# parse out grass
+full_collapse_forb_pre <- left_join(full_collapse, spp, by=join_by("Sp_Code"))
+
+str(full_collapse_forb_pre)
+
+full_collapse_forb <- full_collapse_forb_pre %>% 
+  filter(Growth_Habit == "Forb")
+
+full_collapse_anon_forb <- full_collapse_forb |> 
+  ungroup() %>% 
+    select(
+    !c(Sp_Code,
+       Population
+       , Scientific_Name
+       , Native_Status
+       , Growth_Habit
+       , Growth_2
+       , Perenniality
+       , Rating
+       , Rating_2
+       , Source
+       )
+  )
+
+library(mice)
+
+imp <- mice(full_collapse_anon_forb,
+            m = 1,
+            method = "pmm",
+            seed = 123)
+
+dat_imp <- complete(imp)
+
+pca <- prcomp(dat_imp, scale. = TRUE)
+
+# View summary
+summary(pca)
+
+# View loadings
+pca$rotation
+
+loadings_pc1 <- pca$rotation[, 1]
+loadings_pc1
+sort(abs(loadings_pc1), decreasing = TRUE)
+contrib_pc1 <- loadings_pc1^2
+sort(contrib_pc1, decreasing = TRUE)
+
+loadings_pc2 <- pca$rotation[, 2]
+loadings_pc2
+contrib_pc2 <- loadings_pc2^2
+sort(contrib_pc2, decreasing = TRUE)
+
+loadings_pc3 <- pca$rotation[, 3]
+loadings_pc3
+contrib_pc3 <- loadings_pc3^2
+sort(contrib_pc3, decreasing = TRUE)
+
+pca_scores <- as.data.frame(pca$x)
+pca_scores <- pca_scores[, 1:3]  # example: PC1–PC3
+
+pca_scores <- as.data.frame(pca$x)
+pca_scores$Sp_Code <- full_collapse_forb$Sp_Code   
+# Add grouping variable
+pca_scores$Population <- full_collapse_forb$Population
+pca_scores_2 <- left_join(pca_scores,spp, by=join_by("Sp_Code"))
+```
+
+Now try full_collapse, with reduced traits to see if it's better coverage. Make it anonymous. Try out different traits to get best coverage.
+
+Then use axes in model with veg mass (independent) and fl mass (dependent)
+
+```{r}
+str(full_collapse)
+
+# Limit it to a handful of traits:
+# growth: RGR-height
+# Size: Height
+# Leaf physiology: A
+# Phenology
+# Seed mass
+# photosynthetic rate (higher score than WUE)
+# LMA
+# This grouping explains 68% total variation on first three axes. 50%, 20%, 18%. Highest score even when swapping alternatives
+
+full_collapse_anon_ltd_forb <- full_collapse_anon_forb %>% 
+  select(
+    max_rate_ht
+    , h_max
+    , N_per
+    , doy
+    , seed_mass
+    , A_adj_av
+    , sla_m2_g
+  )
+
+library(mice)
+
+imp <- mice(full_collapse_anon_ltd_forb,
+            m = 1,
+            method = "pmm",
+            seed = 123)
+
+dat_imp <- complete(imp)
+
+pca <- prcomp(dat_imp, scale. = TRUE)
+
+# View summary
+summary(pca)
+
+# View loadings
+pca$rotation
+
+loadings_pc1 <- pca$rotation[, 1]
+loadings_pc1
+sort(abs(loadings_pc1), decreasing = TRUE)
+contrib_pc1 <- loadings_pc1^2
+sort(contrib_pc1, decreasing = TRUE)
+
+loadings_pc2 <- pca$rotation[, 2]
+loadings_pc2
+contrib_pc2 <- loadings_pc2^2
+sort(contrib_pc2, decreasing = TRUE)
+
+loadings_pc3 <- pca$rotation[, 3]
+loadings_pc3
+contrib_pc3 <- loadings_pc3^2
+sort(contrib_pc3, decreasing = TRUE)
+
+pca_scores <- as.data.frame(pca$x)
+pca_scores <- pca_scores[, 1:3]  # example: PC1–PC3
+
+pca_scores <- as.data.frame(pca$x)
+pca_scores$Sp_Code <- full_collapse_forb$Sp_Code   
+# Add grouping variable
+pca_scores$Population <- full_collapse_forb$Population
+pca_scores_2 <- left_join(pca_scores,spp, by=join_by("Sp_Code"))
+
+# Install devtools if needed
+library(ggbiplot)
+
+p1 <- ggbiplot(pca, groups = pca_scores_2$Native_Status, ellipse = TRUE, circle = TRUE) +
+  scale_color_discrete(name = "") +
+  theme_minimal()
+
+#ggsave(here::here("figs/pca_native.jpg"))
+
+p2 <- ggbiplot(pca, groups = pca_scores_2$Population, ellipse = TRUE, circle = TRUE) +
+  scale_color_discrete(name = "") +
+  theme_minimal()
+
+#ggsave(here::here("figs/pca_pop.jpg"))
+
+p3 <- ggbiplot(pca, groups = pca_scores_2$Growth_2, ellipse = TRUE, circle = TRUE) +
+  scale_color_discrete(name = "") +
+  theme_minimal()
+
+#ggsave(here::here("figs/pca_growth.jpg"))
+
+p4 <- ggbiplot(pca, groups = pca_scores_2$Rating, ellipse = TRUE, circle = TRUE) +
+  scale_color_discrete(name = "") +
+  theme_minimal()
+
+#ggsave(here::here("figs/pca_spp.jpg"))
+
+new_names <- c(
+  "Height Growth Rate",
+  "Maximum Height",
+  "Leaf N",
+  "Flower Date",
+  "Seed Mass",
+  "Photosynthetic Rate",
+  "Specific Leaf Area"
+)
+
+rownames(pca$rotation) <- new_names
+
+p <- ggbiplot(
+  pca,
+  obs.scale = 1,
+  var.scale = 1,
+  var.axes = TRUE,
+  ellipse = FALSE
+) +
+  scale_x_continuous(expand = expansion(mult = 0.35)) +
+  scale_y_continuous(expand = expansion(mult = 0.3))
+
+# Make the points more transparent
+p$layers[[2]]$aes_params$alpha <- 0.3
+
+p + theme_classic()
+
+ggsave(here::here("figs/base_pca_forb.jpg"))
+
+# Facet wrap four PCA graphs to show that it was a good idea to use grass v forbs
+
+library(patchwork)
+
+# assuming your plots are:
+# p1, p2, p3, p4
+
+combined_plot <- (p1 | p2) /
+                 (p3 | p4)
+
+combined_plot
+
+ggsave(here::here("figs/combined_pca.jpg"))
+```
+
+```{r}
+# use PCs to model fl_mass~veg mass
+# Need to merge PCs with repro_fill_hi_narm
+
+analysis_df_forb <- repro_fill_hi_n_narm %>%
+  filter(Growth_Habit == "Forb") |> 
+  left_join(pca_scores_2, by = c("Sp_Code"
+                                 , "Population"
+                                 , "Scientific_Name"
+                                 , "Native_Status"
+                                 , "Growth_Habit"
+                                 , "Growth_2"
+                                 , "Rating"
+                                 , "Rating_2"
+                                 , "Source"))
+
+ht_plus <- ht %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+rgrh_plus <- rgrh %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+
+analysis_df_plus_forb <- analysis_df_forb %>% 
+  left_join(seed_a, by = c("Sp_Code","Population")) %>% 
+  left_join(rgrh_plus, by = c("Plant_ID")) %>% 
+  left_join(ht_plus, by = c("Plant_ID", "Sp_Code"))
+
+# so it is individual data, except for seed mass
+# Return here to figure out models and testing
+# Scale seed mass, height, and growth rate
+# include growth form with raw variables
+# include population
+
+analysis_df_plus_forb$seed_mass_sc <- scale(analysis_df_plus_forb$seed_mass, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$max_rate_ht_sc <- scale(analysis_df_plus_forb$max_rate_ht, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$h_max_sc <- scale(analysis_df_plus_forb$h_max, center = TRUE, scale = TRUE)
+
+m_1_2_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 + PC3 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_forb)
+
+m_1_2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_forb)
+
+m_1_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC3 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_forb)
+
+m_2_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 + PC3 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+              REML = FALSE,
+              data = analysis_df_plus_forb)
+
+mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+           REML = FALSE,
+              data = analysis_df_plus_forb)
+
+m_1 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_forb)
 
-# ln(R) ~ ln(V) + growth rate
-m_r <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + max_rate_ht_sc +
+mx1 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC1 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_forb)
 
-# ln(R) ~ ln(V) + seed mass
-m_s <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + seed_mass_sc +
+m_2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_forb)
 
-# ln(R) ~ ln(V) + PC3
+mx2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC2 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb)
+
 m_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_forb)
 
-# ln(R) ~ ln(V) + height + ln(V):height
-mxh <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*h_max_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-            REML = FALSE,
-              data = analysis_df_plus)
-
-# ln(R) ~ ln(V) + height + ln(V):rate
-mxr <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*max_rate_ht_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-            REML = FALSE,
-              data = analysis_df_plus)
-
-# ln(R) ~ ln(V) + height + ln(V):seed
-mxs <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*seed_mass_sc +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-            REML = FALSE,
-              data = analysis_df_plus)
-
-# ln(R) ~ ln(V) + habit + ln(V):PC3
 mx3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*PC3 +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-              data = analysis_df_plus)
+              data = analysis_df_plus_forb)
+
+ICtab(m_1_2_3
+      , m_1_2
+      , m_1_3
+      , m_2_3
+      , mV
+      , m_1
+      , mx1
+      , m_2
+      , mx2
+      , m_3
+      , mx3
+)
+
+anova(m_3, mV)
+anova(m_3, mx3)
+## LEFT OFF HERE ##
+
+## Asked Chat GPT on June 1: "I'm trying to figure out which plant traits best predict or explain the reproductive allometric scaling relationship for 28 different species. The species list is comprised of native and invasive species, grasses and forbs, and come from 1-5 different populations from along a precipitation gradient. I ran a PCA with eight traits that explains 69% of the variation in traits. I then used the PCA axes in linear mixed effects models. The third PC alone axes consistently was part of the best fit model (using ICtab). I broke down the third PC axes into it's top three traits and tried those in different combinations in the model, along with growth habit (forbs v grasses) and population. The result is that I have five models with similar dAIC scores (within 2) with different predictors and I'm not sure how to proceed. The models include natural log of vegetative biomass, maximum height, relative height growth rate, population, and growth habit. How should I proceed?" 
+# Followed up with "natural log of reproductive biomass is the response variable"
+
+# Now compare PC3 with components, and then bring in ai and functional type
+
+# are the componenets from the individual from averages? 
+
+# TRying to remember why 1|Shelter vs 1|Plot
+# Fit your population aridity model with (1|Plot)
+mxaridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln * ai_sc + 
+                    (1|Scientific_Name) + (1|Plot),
+                  data = analysis_df_plus_forb, REML = TRUE)
+
+m_aridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + 
+                    (1|Scientific_Name) + (1|Plot),
+                  data = analysis_df_plus_forb, REML = TRUE)
+
+isSingular(m_aridity)   # TRUE means plot variance collapsed to ~0
+VarCorr(m_aridity)      # look at the Plot variance estimate
+
+# ln(R) ~ ln(V)
+mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+           REML = FALSE,
+              data = analysis_df_plus_forb)
 
 ICtab(
   mV
-  , m_h
-  , m_r
-  , m_s
-  , m_3
-  , mxh
-  , mxr
-  , mxs
-  , mx3
+  , mxaridity
+  , m_aridity
+  , m_1_2
+  , m_1_2_3
+  , m_2_3
+  , m_2
+  , m_1
 )
 
-m_3_reml <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 + 
-              (1 | Scientific_Name) +
-              (1 | Plot),
-              REML = TRUE,
-              data = analysis_df_plus)
+library(MuMIn)
 
-summary(m_3_reml)
+# Collect your top models in a list
+top_models <- list(mV, m_1, m_1_2, m_2)
 
-# Check assumptions
-sim_res <- simulateResiduals(m_3_reml)
-plot(m_3_reml)
+# AIC weights
+aictab <- model.sel(mV, m_1, m_1_2, m_2)
+print(aictab)   # shows weight, cumulative weight, evidence ratios
 
-testDispersion(sim_res)
-# good on dispersion, p-value high
-testOutliers(sim_res)
-# good on outliers, p-value high
-testUniformity(sim_res)
-# Poor on normality but data is robust, as good as it gets
+# Model averaging across the top set
+avg <- model.avg(aictab)
+summary(avg)    # full vs. conditional averaged coefficients + CIs
 
-# Check for funnel shape (bad), we want constant variance
-plot(fitted(m_3_reml), resid(m_3_reml))
-abline(h = 0)
-# good
+?model.avg
 
-# check for dramatic S-shape (bad)
-qqnorm(resid(m_3_reml))
-qqline(resid(m_3_reml))
-# for the most part hugs the line but is a bit skewy
+lrtest(mV,m_1)
 
-hist(resid(m_3_reml), breaks = 30)      # see the shape
-plot(m_3_reml)                           # residuals vs fitted — look for patterns
+# Now test main traits of PC1 vs mV and m_1
 
-lattice::qqmath(ranef(m_3_reml, condVar = TRUE))
-
-# not sure what this does
-plot(m_3_reml)
-
-library(DHARMa)
-
-sim_res <- simulateResiduals(fittedModel = m_3_reml, plot = TRUE)
-
-# Individual diagnostic tests
-testUniformity(sim_res)      # overall uniformity (like normality)
-testDispersion(sim_res)      # over/underdispersion
-testOutliers(sim_res)        # outlier detection
-
-# Residuals vs each predictor (important!)
-plotResiduals(sim_res, analysis_df_plus$Veg_Mass_ln)
-plotResiduals(sim_res, analysis_df_plus$PC3)
-
+## Stop here for forbs ##
 ```
+
+
 
 Testing whether categorical or climate variables are confounding
 ```{r}
@@ -5566,6 +5960,184 @@ p_main <- ggplot() +
 
 ggsave(here::here("figs/model_PC3.jpg"), p_main, width = 7, height = 4)
 ```
+## Small n
+
+```{r}
+# Count observations per species and filter
+sp_counts <- analysis_df_plus %>%
+  count(Scientific_Name, name = "n_obs")
+
+analysis_df_min5 <- analysis_df_plus %>%
+  left_join(sp_counts, by = "Scientific_Name") %>%
+  filter(n_obs >= 5)
+
+# How much data do you lose?
+cat("Full dataset:", nrow(analysis_df_plus), "obs,", 
+    n_distinct(analysis_df_plus$Scientific_Name), "species\n")
+cat("Filtered (n≥5):", nrow(analysis_df_min5), "obs,", 
+    n_distinct(analysis_df_min5$Scientific_Name), "species\n")
+
+# Rerun baseline model on filtered data
+m_3_min5 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
+                   (1 | Scientific_Name) + (1 | Plot),
+                 REML = FALSE, data = analysis_df_min5)
+
+# Compare PC3 estimate across datasets
+tibble(
+  dataset   = c("All species", "n ≥ 5 per species"),
+  n_obs     = c(nrow(analysis_df_plus), nrow(analysis_df_min5)),
+  n_species = c(n_distinct(analysis_df_plus$Scientific_Name),
+                n_distinct(analysis_df_min5$Scientific_Name)),
+  PC3_coef  = c(fixef(m_3)["PC3"],       fixef(m_3_min5)["PC3"]),
+  PC3_se    = c(sqrt(diag(vcov(m_3)))["PC3"], sqrt(diag(vcov(m_3_min5)))["PC3"]),
+  PC3_p     = c(summary(m_3)$coef["PC3","Pr(>|t|)"],
+                summary(m_3_min5)$coef["PC3","Pr(>|t|)"])
+)
+```
+Shows that PC is pretty stable against low sample size.
+
+## PC3 and functional type
+
+```{r}
+# Test PC3 × functional type interaction
+m_interact <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 * Growth_Habit +
+                     (1 | Scientific_Name) + (1 | Plot),
+                   REML = FALSE, data = analysis_df_plus)
+
+# Is the interaction significant?
+anova(m_3, m_interact)          # LRT
+anova(m_interact, type = "III") # Type III for the interaction term
+
+# If significant, run within-group models to see direction
+forb_df  <- filter(analysis_df_plus, Growth_Habit == "Forb")
+grass_df <- filter(analysis_df_plus, Growth_Habit == "Grass")
+
+m_forb  <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
+                  (1 | Scientific_Name) + (1 | Plot),
+                REML = FALSE, data = forb_df)
+
+m_grass <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
+                  (1 | Scientific_Name) + (1 | Plot),
+                REML = FALSE, data = grass_df)
+
+# Side-by-side comparison
+tibble(
+  group    = c("Forbs", "Grasses"),
+  n        = c(nrow(forb_df), nrow(grass_df)),
+  PC3_coef = c(fixef(m_forb)["PC3"],  fixef(m_grass)["PC3"]),
+  PC3_se   = c(sqrt(diag(vcov(m_forb)))["PC3"], sqrt(diag(vcov(m_grass)))["PC3"]),
+  PC3_p    = c(summary(m_forb)$coef["PC3","Pr(>|t|)"],
+               summary(m_grass)$coef["PC3","Pr(>|t|)"])
+)
+
+```
+## PCA: grass-forb
+
+Since there's sufficient evidence that PC has differing effects
+on grasses vs forbs (above). Split the raw trait values by growth habit, average trait values, and proceed with separate analyses.
+
+```{r}
+library(tidyverse)
+
+# ── Step 1: Join Growth_Habit to full_filled via spp ──────────────────────────
+full_filled_hab <- full_filled %>%
+  left_join(spp %>% select(Sp_Code, Growth_Habit), by = "Sp_Code")
+
+# Sanity check
+table(full_filled_hab$Growth_Habit, useNA = "ifany")
+
+# ── Step 2: Define focal traits and split by functional type ──────────────────
+focal_traits <- c("max_rate_ht",
+                  "A_adj_av", "sla_m2_g", "N_per", "h_max", "doy", "seed_mass")
+
+grass_traits <- full_filled_hab %>%
+  filter(Growth_Habit == "Grass") %>%
+  select(Plant_ID, Sp_Code, all_of(focal_traits)) %>%
+  drop_na(all_of(focal_traits))
+
+forb_traits <- full_filled_hab %>%
+  filter(Growth_Habit == "Forb") %>%
+  select(Plant_ID, Sp_Code, all_of(focal_traits)) %>%
+  drop_na(all_of(focal_traits))
+
+cat("Grass n:", nrow(grass_traits), "| Forb n:", nrow(forb_traits), "\n")
+
+# ── Step 3: Run separate PCAs ─────────────────────────────────────────────────
+pca_grass <- prcomp(grass_traits[, focal_traits], scale. = TRUE, center = TRUE)
+pca_forb  <- prcomp(forb_traits[, focal_traits],  scale. = TRUE, center = TRUE)
+
+# Variance explained by each PC
+summary(pca_grass)
+summary(pca_forb)
+
+# ── Step 4: Compare loadings across all PCs ───────────────────────────────────
+loadings_tbl <- bind_rows(
+  as.data.frame(pca_grass$rotation[, 1:4]) %>%
+    rownames_to_column("trait") %>%
+    mutate(group = "Grass"),
+  as.data.frame(pca_forb$rotation[, 1:4]) %>%
+    rownames_to_column("trait") %>%
+    mutate(group = "Forb")
+)
+
+print(loadings_tbl, n = Inf)
+
+# ── Step 5: Visualize loadings side-by-side ───────────────────────────────────
+loadings_tbl %>%
+  pivot_longer(cols = starts_with("PC"), names_to = "PC", values_to = "loading") %>%
+  ggplot(aes(x = trait, y = loading, fill = group)) +
+  geom_col(position = "dodge", alpha = 0.85) +
+  geom_hline(yintercept = 0, linewidth = 0.4, color = "grey40") +
+  facet_wrap(~ PC, nrow = 2) +
+  scale_fill_manual(values = c(Grass = "#4a9e6b", Forb = "#c06b2e")) +
+  labs(title = "PCA loadings: Grass vs. Forb (separate PCAs)",
+       x = NULL, y = "Loading", fill = "Functional type") +
+  theme_bw(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 40, hjust = 1),
+        strip.background = element_rect(fill = "grey93"))
+
+# ── Step 6: Find which group-specific PC corresponds to the combined PC3 ──────
+
+# Strip the trailing individual number (.1, .2, etc.) from analysis_df_plus
+# so "I2.BROHOR.1" becomes "I2.BROHOR" and matches full_filled's Plant_ID
+analysis_key <- analysis_df_plus %>%
+  mutate(Plant_ID_base = str_remove(Plant_ID, "\\.[^.]+$")) %>%
+  select(Plant_ID_base, PC3)
+
+# Check for duplicates before joining — if any Plant_ID_base appears >1x,
+# the join will expand rows, which would inflate correlations
+analysis_key %>% count(Plant_ID_base) %>% filter(n > 1)
+# If this returns rows, let me know and we'll handle it
+
+# Join original PC3 back in
+grass_cor <- grass_traits %>%
+  left_join(analysis_key, by = c("Plant_ID" = "Plant_ID_base"))
+
+forb_cor <- forb_traits %>%
+  left_join(analysis_key, by = c("Plant_ID" = "Plant_ID_base"))
+
+# Check join success
+cat("Grass: NAs in PC3 after join:", sum(is.na(grass_cor$PC3)), "\n")
+cat("Forb:  NAs in PC3 after join:", sum(is.na(forb_cor$PC3)), "\n")
+
+# Correlate every group-specific PC against the original combined PC3
+grass_pc_cols <- grep("_grass$", names(grass_cor), value = TRUE)
+forb_pc_cols  <- grep("_forb$",  names(forb_cor),  value = TRUE)
+
+cat("\n── Grass: correlations with combined PC3 ──\n")
+map_dfr(grass_pc_cols, ~ {
+  r <- cor(grass_cor[[.x]], grass_cor$PC3, use = "complete.obs")
+  tibble(group_PC = .x, r = round(r, 3))
+}) %>% arrange(desc(abs(r))) %>% print()
+
+cat("\n── Forb: correlations with combined PC3 ──\n")
+map_dfr(forb_pc_cols, ~ {
+  r <- cor(forb_cor[[.x]], forb_cor$PC3, use = "complete.obs")
+  tibble(group_PC = .x, r = round(r, 3))
+}) %>% arrange(desc(abs(r))) %>% print()
+```
+
+Go back up and proceed with separate analyses
 
 I wonder if I could make a graph with two small panels showing the effect of SPEI and PC3 to the right and to left is this big graph with PC lines
 
