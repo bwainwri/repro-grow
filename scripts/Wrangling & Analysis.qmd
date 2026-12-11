@@ -5012,7 +5012,7 @@ new_names <- c(
 
 rownames(pca$rotation) <- new_names
 
-p <- ggbiplot(
+p_grass <- ggbiplot(
   pca,
   obs.scale = 1,
   var.scale = 1,
@@ -5023,9 +5023,9 @@ p <- ggbiplot(
   scale_y_continuous(expand = expansion(mult = 0.3))
 
 # Make the points more transparent
-p$layers[[2]]$aes_params$alpha <- 0.3
+p_grass$layers[[2]]$aes_params$alpha <- 0.3
 
-p + theme_classic()
+p_grass + theme_classic()
 
 ggsave(here::here("figs/base_pca_grass.jpg"))
 
@@ -5204,10 +5204,10 @@ ICtab(
 library(MuMIn)
 
 # Collect your top models in a list
-top_models <- list(m_1_2, m_1_2_3, m_2_3, m_2)
+top_models <- list(m_1_2, m_1_2_3, m_2_3)
 
 # AIC weights
-aictab <- model.sel(m_1_2, m_1_2_3, m_2_3, m_2)
+aictab <- model.sel(m_1_2, m_1_2_3, m_2_3)
 print(aictab)   # shows weight, cumulative weight, evidence ratios
 
 # Model averaging across the top set
@@ -5224,6 +5224,231 @@ lrtest(m_2_3,m_1_2_3)
 
 ## Stop here for grasses##
 ```
+
+Testing whether categorical or climate variables are confounding -- LEFT OFF HERE, ASK CLAUDE CONFUSED
+```{r}
+library(tidyverse)
+library(lme4)
+library(lmerTest)   # p-values for lmer via Satterthwaite df
+library(MuMIn) 
+#install.packages("partR2") # r.squaredGLMM()
+library(partR2)     # variance partitioning for mixed models
+library(car)        # Type III ANOVA
+
+# ── Baseline model ─────────────────────────────────────────────────────────────
+m_1_2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+            data = analysis_df_plus_grass)
+
+
+# ── Step 1: Document correlations between PC3 and confounders ──────────────────
+
+# 1a. Climate (continuous)
+cat("=== 1a. PC3 ~ ai_sc ===\n")
+print(cor.test(analysis_df_plus_grass$PC1, analysis_df_plus_grass$ai_sc))
+# correlation 17%
+
+cat("=== 1a. PC3 ~ ai_sc ===\n")
+print(cor.test(analysis_df_plus_grass$PC2, analysis_df_plus_grass$ai_sc))
+# correlation 17%
+
+# graph in scatterplot
+library(tidyverse)
+
+# Compute correlation stats for the annotation
+cor_res <- cor.test(analysis_df_plus_grass$PC1, analysis_df_plus_grass$ai_sc)
+r_val   <- round(cor_res$estimate, 3)
+p_label <- if (cor_res$p.value < 0.001) "p < 0.001" else paste0("p = ", round(cor_res$p.value, 3))
+ann     <- paste0("r = ", r_val
+                  #, "\n", p_label
+                  )
+
+p_1_a <- ggplot(analysis_df_plus_grass, aes(x = ai_sc, y = PC1)) +
+  geom_point(
+    color = viridis::viridis(1),
+    alpha = 0.50,
+    size  = 1.8,
+    shape = 16
+  ) +
+  geom_smooth(
+    method    = "lm",
+    se        = TRUE,
+    color     = viridis::viridis(1),
+    fill      = viridis::viridis(1),
+    alpha     = 0.15,
+    linewidth = 0.9
+  ) +
+  annotate(
+    "text",
+    x        = Inf, y = Inf,
+    label    = ann,
+    hjust    = 1.1, vjust = 1.5,
+    size     = 3.8
+  ) +
+  labs(
+    x        = "Aridity index (scaled)",
+    y        = "PC1"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    panel.grid.major = element_line( linewidth = 0.4),
+    panel.grid.minor = element_blank(),
+    plot.background  = element_rect(color = NA),
+    panel.background = element_rect(color = NA)
+  )
+
+# Compute correlation stats for the annotation
+cor_res <- cor.test(analysis_df_plus_grass$PC2, analysis_df_plus_grass$ai_sc)
+r_val   <- round(cor_res$estimate, 3)
+p_label <- if (cor_res$p.value < 0.001) "p < 0.001" else paste0("p = ", round(cor_res$p.value, 3))
+ann     <- paste0("r = ", r_val
+                  #, "\n", p_label
+                  )
+
+p_2_a <- ggplot(analysis_df_plus_grass, aes(x = ai_sc, y = PC2)) +
+  geom_point(
+    color = viridis::viridis(1),
+    alpha = 0.50,
+    size  = 1.8,
+    shape = 16
+  ) +
+  geom_smooth(
+    method    = "lm",
+    se        = TRUE,
+    color     = viridis::viridis(1),
+    fill      = viridis::viridis(1),
+    alpha     = 0.15,
+    linewidth = 0.9
+  ) +
+  annotate(
+    "text",
+    x        = Inf, y = Inf,
+    label    = ann,
+    hjust    = 1.1, vjust = 1.5,
+    size     = 3.8
+  ) +
+  labs(
+    x        = "Aridity index (scaled)",
+    y        = "PC2"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    panel.grid.major = element_line( linewidth = 0.4),
+    panel.grid.minor = element_blank(),
+    plot.background  = element_rect(color = NA),
+    panel.background = element_rect(color = NA)
+  )
+p <- p_1_a | p_2_a
+
+ggsave(here::here("figs/PC1_PC2_ai_corr.jpg"), width = 7, height = 4)
+
+# 1b. PC1 Rating 2
+cat("\n=== 1b. PC1 ~ Rating_2 ===\n")
+print(t.test(PC3 ~ Rating_2, data = analysis_df_plus_grass))
+# there is a true difference in PC1 means between nonnative and invasive
+
+# 1c. PC2 Rating 2
+cat("\n=== 1c. PC2 ~ Rating_2 ===\n")
+print(t.test(PC2 ~ Rating_2, data = analysis_df_plus_grass))
+#print(summary(aov_gh))
+#print(TukeyHSD(aov_gh))
+# there is a true difference in PC3 means between grasses and forbs
+
+# Visualization
+confounder_labels <- c(
+  Rating_2 = "Native-3",
+  Growth_Habit  = "Functional Type"
+)
+
+analysis_df_plus_grass %>%
+  pivot_longer(cols = c(Rating_2),
+               names_to = "confounder", values_to = "level") %>%
+  ggplot(aes(x = level, y = PC1, fill = level)) +
+  geom_boxplot(alpha = 0.7) +
+  scale_fill_viridis_d() +
+  labs(y = "PC1", x = NULL) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+ggsave(here::here("figs/confounding graph.jpg"), width = 7, height = 4)
+
+# change names and colors
+# Add PC3 values to the side
+
+# ── Step 2: Full mixed model with confounders ──────────────────────────────────
+
+m_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 +
+                 ai_sc + Rating_2 +
+                 (1 | Scientific_Name) +
+                 (1 | Plot),
+               REML = FALSE,
+               data = analysis_df_plus_grass)
+
+cat("\n=== 2a. Baseline model summary ===\n")
+print(summary(m_1_2))
+
+cat("\n=== 2b. Full model summary ===\n")
+print(summary(m_full))
+
+# Type III tests with Satterthwaite df (requires lmerTest)
+cat("\n=== 2c. Type III ANOVA — full model ===\n")
+print(anova(m_full, type = "III"))
+
+# Coefficient stability: the key diagnostic
+cat("\n=== 2d. PC3 coefficient: baseline vs. full model ===\n")
+tibble(
+  model    = c("Baseline", "Full (+ confounders)"),
+  estimate = c(fixef(m_3)["PC3"],   fixef(m_full)["PC3"]),
+  SE       = c(sqrt(diag(vcov(m_3)))["PC3"], sqrt(diag(vcov(m_full)))["PC3"]),
+  p        = c(summary(m_3)$coef["PC3",    "Pr(>|t|)"],
+               summary(m_full)$coef["PC3", "Pr(>|t|)"])
+) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
+  print()
+
+# LRT: does adding confounders improve the model?
+cat("\n=== 2e. Likelihood ratio test: baseline vs. full ===\n")
+print(anova(m_3, m_full))
+
+# Marginal and conditional R² for both models
+cat("\n=== 2f. R² comparison ===\n")
+tibble(
+  model       = c("Baseline", "Full (+ confounders)"),
+  R2_marginal = c(r.squaredGLMM(m_3)[1, "R2m"],    r.squaredGLMM(m_full)[1, "R2m"]),
+  R2_cond     = c(r.squaredGLMM(m_3)[1, "R2c"],    r.squaredGLMM(m_full)[1, "R2c"])
+) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 3))) %>%
+  print()
+
+
+# ── Step 3: Variance partitioning with partR2 ──────────────────────────────────
+# partR2 computes semi-partial R² for each predictor (or set) within a mixed model.
+# Using marginal R² isolates fixed-effect contributions, independent of random structure.
+# Note: set nboot = 1000 for final analysis; 100 is fine for exploration.
+
+cat("\n=== 3. Variance partitioning (marginal R²) ===\n")
+
+# pr2 <- partR2(m_full,
+#              partvars = c("PC3", "ai_sc", "Native_Status", "Growth_Habit"),
+#              R2_type  = "marginal",
+#              nboot    = 1000,
+#              CI       = 0.95,
+#              data     = analysis_df_plus)
+write.csv(as.data.frame(print(pr2)),here::here("data/pr2_confounding.csv"))
+pr2 <- read_csv(here::here("data/pr2_confounding.csv"))
+pr2
+print(pr2)
+
+
+forestplot(pr2)  # uncomment for a tidy visual of unique R² + CIs
+
+```
+
+
+
+
 ### Forb PCA
 Now try reducing to species x population and only using slope and intercept. 
 
@@ -5447,7 +5672,7 @@ new_names <- c(
 
 rownames(pca$rotation) <- new_names
 
-p <- ggbiplot(
+p_forb <- ggbiplot(
   pca,
   obs.scale = 1,
   var.scale = 1,
@@ -5458,11 +5683,14 @@ p <- ggbiplot(
   scale_y_continuous(expand = expansion(mult = 0.3))
 
 # Make the points more transparent
-p$layers[[2]]$aes_params$alpha <- 0.3
+p_forb$layers[[2]]$aes_params$alpha <- 0.3
 
-p + theme_classic()
+p_forb + theme_classic()
 
 ggsave(here::here("figs/base_pca_forb.jpg"))
+
+p <- p_grass | p_forb
+p
 
 # Facet wrap four PCA graphs to show that it was a good idea to use grass v forbs
 
