@@ -4534,8 +4534,7 @@ full <- full[!c(rowSums(is.na(full)) > 10),]
 # Go get seed masses
 # Go get phenology
 
-rm(cn
-  , cn2
+rm(cn2
   , ct_area
   , ct_cn
   , ct_mass
@@ -4554,16 +4553,13 @@ rm(cn
   , intercepts.df
   , join_check
   , lf_area
-  , licor
   , licor5
   , licor5b
-  , sla
   , SLA
   , SLA2
   , mass
   , mass_a
   , mxg
-  , pheno
   , pheno_narm
   , pheno2
   , pheno3
@@ -4788,6 +4784,14 @@ ggsave(here::here("figs/pca_spp.jpg"))
 ### Grass PCA
 Now try reducing to species x population and only using slope and intercept. 
 
+So the full sequence looks like this:
+
+Grass-specific PCA → showed combined PC3 didn't map cleanly onto any single grass axis
+Trait vs. PC axis comparison → showed A_adj_av models outperformed PC axis models (∆AICc = X)
+Collinearity check among individual traits → Step 2 in the workflow
+Dredge across traits + aridity + native status → Steps 3–4, determines which combination of everything is best supported
+Sensitivity check → Step 5
+
 ```{r}
 #Need slopes and intercepts from model then merge
 
@@ -4893,9 +4897,9 @@ pca_scores <- as.data.frame(pca$x)
 pca_scores <- pca_scores[, 1:3]  # example: PC1–PC3
 
 pca_scores <- as.data.frame(pca$x)
-pca_scores$Sp_Code <- full_collapse$Sp_Code   
+pca_scores$Sp_Code <- full_collapse_grass$Sp_Code   
 # Add grouping variable
-pca_scores$Population <- full_collapse$Population
+pca_scores$Population <- full_collapse_grass$Population
 pca_scores_2 <- left_join(pca_scores,spp, by=join_by("Sp_Code"))
 ```
 
@@ -4904,7 +4908,7 @@ Now try full_collapse, with reduced traits to see if it's better coverage. Make 
 Then use axes in model with veg mass (independent) and fl mass (dependent)
 
 ```{r}
-str(full_collapse)
+str(full_collapse_grass)
 
 # Limit it to a handful of traits:
 # growth: RGR-height
@@ -5007,7 +5011,7 @@ new_names <- c(
   "Flower Date",
   "Seed Mass",
   "Photosynthetic Rate",
-  "Specific Leaf Area"
+  "SLA"
 )
 
 rownames(pca$rotation) <- new_names
@@ -5020,7 +5024,7 @@ p_grass <- ggbiplot(
   ellipse = FALSE
 ) +
   scale_x_continuous(expand = expansion(mult = 0.35)) +
-  scale_y_continuous(expand = expansion(mult = 0.3))
+  scale_y_continuous(expand = expansion(mult = 0.35))
 
 # Make the points more transparent
 p_grass$layers[[2]]$aes_params$alpha <- 0.3
@@ -5060,15 +5064,22 @@ analysis_df_grass <- repro_fill_hi_n_narm %>%
                                  , "Rating_2"
                                  , "Source"))
 
+# we want height, photosynthetic rate, SLA, first flower date
+# licor, sla, pheno
 ht_plus <- ht %>% 
   mutate(Plant_ID = paste0(Plant_ID,".1"))
-rgrh_plus <- rgrh %>% 
+licor_plus <- licor %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+sla_plus <- sla %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+pheno_plus <- pheno %>% 
   mutate(Plant_ID = paste0(Plant_ID,".1"))
 
 analysis_df_plus_grass <- analysis_df_grass %>% 
-  left_join(seed_a, by = c("Sp_Code","Population")) %>% 
-  left_join(rgrh_plus, by = c("Plant_ID")) %>% 
-  left_join(ht_plus, by = c("Plant_ID", "Sp_Code"))
+  left_join(ht_plus, by = c("Sp_Code","Plant_ID")) %>% 
+  left_join(licor_plus, by = c("Plant_ID", "Population","Sp_Code")) %>% 
+  left_join(sla_plus, by = c("Plant_ID", "Sp_Code")) |> 
+  left_join(pheno_plus, by = c("Plant_ID", "Sp_Code"))
 
 # so it is individual data, except for seed mass
 # Return here to figure out models and testing
@@ -5076,9 +5087,11 @@ analysis_df_plus_grass <- analysis_df_grass %>%
 # include growth form with raw variables
 # include population
 
-analysis_df_plus_grass$seed_mass_sc <- scale(analysis_df_plus_grass$seed_mass, center = TRUE, scale = TRUE)
-analysis_df_plus_grass$max_rate_ht_sc <- scale(analysis_df_plus_grass$max_rate_ht, center = TRUE, scale = TRUE)
 analysis_df_plus_grass$h_max_sc <- scale(analysis_df_plus_grass$h_max, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$sla_sc <- scale(analysis_df_plus_grass$sla_m2_g, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$doy_sc <- scale(analysis_df_plus_grass$doy, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$A_sc <- scale(analysis_df_plus_grass$A_adj_av, center = TRUE, scale = TRUE)
+
 
 m_1_2_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 + PC3 +
               (1 | Scientific_Name) +
@@ -5159,47 +5172,15 @@ ICtab(m_1_2_3
       , mx3
 )
 
-anova(m_3, mV)
-anova(m_3, mx3)
+anova(m_2, mV)
+anova(m_1_2, m_2)
+anova(m_1_2, m_1_2_3)
 ## LEFT OFF HERE ##
 
 ## Asked Chat GPT on June 1: "I'm trying to figure out which plant traits best predict or explain the reproductive allometric scaling relationship for 28 different species. The species list is comprised of native and invasive species, grasses and forbs, and come from 1-5 different populations from along a precipitation gradient. I ran a PCA with eight traits that explains 69% of the variation in traits. I then used the PCA axes in linear mixed effects models. The third PC alone axes consistently was part of the best fit model (using ICtab). I broke down the third PC axes into it's top three traits and tried those in different combinations in the model, along with growth habit (forbs v grasses) and population. The result is that I have five models with similar dAIC scores (within 2) with different predictors and I'm not sure how to proceed. The models include natural log of vegetative biomass, maximum height, relative height growth rate, population, and growth habit. How should I proceed?" 
 # Followed up with "natural log of reproductive biomass is the response variable"
 
 # Now compare PC3 with components, and then bring in ai and functional type
-
-# are the componenets from the individual from averages? 
-
-# TRying to remember why 1|Shelter vs 1|Plot
-# Fit your population aridity model with (1|Plot)
-mxaridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln * ai_sc + 
-                    (1|Scientific_Name) + (1|Plot),
-                  data = analysis_df_plus_grass, REML = TRUE)
-
-m_aridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + 
-                    (1|Scientific_Name) + (1|Plot),
-                  data = analysis_df_plus_grass, REML = TRUE)
-
-isSingular(m_aridity)   # TRUE means plot variance collapsed to ~0
-VarCorr(m_aridity)      # look at the Plot variance estimate
-
-# ln(R) ~ ln(V)
-mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-           REML = FALSE,
-              data = analysis_df_plus_grass)
-
-ICtab(
-  mV
-  , mxaridity
-  , m_aridity
-  , m_1_2
-  , m_1_2_3
-  , m_2_3
-  , m_2
-  , m_1
-)
 
 library(MuMIn)
 
@@ -5224,6 +5205,375 @@ lrtest(m_2_3,m_1_2_3)
 
 ## Stop here for grasses##
 ```
+
+Now compare previous models with models using traits
+```{r}
+m_h <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + h_max_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+mxh <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*h_max_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+m_s <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + sla_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+mxs <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*sla_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+m_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + doy_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+mxp <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*doy_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+m_a <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + A_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+mxa <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*A_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_grass)
+
+ICtab(m_1_2_3
+      , m_1_2
+      , m_2_3
+      , mV
+      , m_h
+      , mxh
+      , m_s
+      , mxs
+      , m_p
+      , mxp
+      , m_a
+      , mxa
+)
+
+```
+Try dredging
+```{r}
+library(MuMIn)
+
+# now add seed mass, leaf N, max height growth rate
+# seed_a, cn, rgrh
+cn_plus <- cn %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+rgrh_plus <- rgrh %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+
+str(analysis_df_grass)
+str(seed_a)
+str(rgrh_plus)
+
+analysis_df_plus_grass <- analysis_df_grass %>% 
+  left_join(seed_a, by = c("Population","Sp_Code")) %>% 
+  left_join(cn_plus, by = c("Plant_ID", "Sp_Code")) %>%
+  left_join(rgrh_plus, by = c("Plant_ID")) |> 
+left_join(ht_plus, by = c("Sp_Code","Plant_ID")) %>% 
+  left_join(licor_plus, by = c("Plant_ID", "Population","Sp_Code")) %>% 
+  left_join(sla_plus, by = c("Plant_ID", "Sp_Code")) |> 
+  left_join(pheno_plus, by = c("Plant_ID", "Sp_Code"))
+
+# so it is individual data, except for seed mass
+# Return here to figure out models and testing
+# Scale seed mass, height, and growth rate
+# include growth form with raw variables
+# include population
+
+analysis_df_plus_grass$seed_sc <- scale(analysis_df_plus_grass$seed_mass, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$N_sc <- scale(analysis_df_plus_grass$N_per, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$rgrh_sc <- scale(analysis_df_plus_grass$max_rate_ht, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$h_max_sc <- scale(analysis_df_plus_grass$h_max, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$sla_sc <- scale(analysis_df_plus_grass$sla_m2_g, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$doy_sc <- scale(analysis_df_plus_grass$doy, center = TRUE, scale = TRUE)
+analysis_df_plus_grass$A_sc <- scale(analysis_df_plus_grass$A_adj_av, center = TRUE, scale = TRUE)
+
+library(tidyverse)
+library(lme4)
+library(MuMIn)
+library(car)
+
+# ── Step 1: Diagnose missing data ─────────────────────────────────────────────
+candidate_vars <- c("total_fl_mass_ln", "Veg_Mass_ln",
+                    "A_sc", "sla_sc", "N_sc",
+                    "h_max_sc", "doy_sc", "seed_sc", "rgrh_sc",
+                    "ai_sc", "Rating_2",
+                    "Scientific_Name", "Plot","PC1","PC2","PC3")
+
+analysis_df_plus_grass %>%
+  select(all_of(candidate_vars)) %>%
+  summarise(across(everything(), ~ sum(is.na(.)))) %>%
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") %>%
+  filter(n_missing > 0)
+
+# Complete cases across ALL candidate predictors
+analysis_grass_cc <- analysis_df_plus_grass %>%
+  select(all_of(candidate_vars)) %>%
+  drop_na()
+
+cat("Full grass n:     ", nrow(analysis_df_plus_grass), "\n")
+cat("Complete cases n: ", nrow(analysis_grass_cc), "\n")
+cat("Dropped:          ", nrow(analysis_df_plus_grass) - nrow(analysis_grass_cc), "\n")
+
+# ── Step 2: Check collinearity before building global model ───────────────────
+continuous_preds <- c("A_sc", "sla_sc", "N_sc",
+                      "h_max_sc", "doy_sc", "seed_sc","rgrh_sc", "ai_sc")
+
+cor_matrix <- cor(analysis_grass_cc[, continuous_preds], use = "complete.obs")
+round(cor_matrix, 2)
+
+# Flag any strongly correlated pairs
+as.data.frame(as.table(cor_matrix)) %>%
+  filter(Var1 < Var2, abs(Freq) > 0.65) %>%
+  arrange(desc(abs(Freq)))
+
+# VIF check via lm (faster than lmer for this diagnostic)
+vif(lm(total_fl_mass_ln ~ Veg_Mass_ln + A_sc + sla_sc + N_sc +
+         h_max_sc + doy_sc + seed_sc + rgrh_sc + ai_sc + Rating_2,
+       data = analysis_grass_cc))
+# VIF > 5: consider dropping; > 10: serious problem
+
+# ── Step 3: Global model and dredge ──────────────────────────────────────────
+# Remove any predictor with VIF > 5 or |r| > 0.65 with another before this step
+
+m_global <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + A_sc + sla_sc + N_sc + h_max_sc + doy_sc + seed_sc + rgrh_sc+ ai_sc + Rating_2 +
+                   (1 | Scientific_Name) + (1 | Plot),
+                 REML = FALSE,
+                 na.action = "na.fail",
+                 data = analysis_grass_cc)
+
+all_mods <- dredge(m_global, fixed = "Veg_Mass_ln")
+
+# Top models within 2 AICc
+top_mods <- subset(all_mods, delta < 2)
+top_mods
+cat("Models within 2 AICc:", nrow(top_mods), "\n")
+
+# ── Step 4: Model averaging (if >1 top model) ────────────────────────────────
+avg <- model.avg(top_mods)
+summary(avg)
+
+# Clean coefficient table: full-average estimates with 95% CIs
+confint(avg, full = TRUE)
+
+# ── Step 5: Sensitivity check — does losing 25 individuals for A matter? ─────
+# Take the best model structure from dredge, refit WITHOUT A on the fuller dataset
+# (replace variables below with whatever actually appeared in your best model)
+
+best_vars_no_A <- c("sla_m2_g_sc", "N_per_sc", "ai_sc")  # adjust after seeing results
+
+formula_no_A <- as.formula(
+  paste("total_fl_mass_ln ~ Veg_Mass_ln +",
+        paste(best_vars_no_A, collapse = " + "),
+        "+ (1 | Scientific_Name) + (1 | Plot)")
+)
+
+# Fit on the larger dataset (only drops rows missing these specific variables)
+analysis_grass_no_A <- analysis_df_plus_grass %>%
+  select(total_fl_mass_ln, Veg_Mass_ln, all_of(best_vars_no_A),
+         Scientific_Name, Plot) %>%
+  drop_na()
+
+cat("n for sensitivity model:", nrow(analysis_grass_no_A), "\n")
+
+m_sensitivity <- lmer(formula_no_A, REML = FALSE, data = analysis_grass_no_A)
+
+# Compare coefficients between full model (with A, n=~244) and sensitivity (no A, n=~269)
+# If estimates for the shared predictors are stable, the data loss from A is not distorting results
+```
+
+```{r}
+# Same complete-cases dataset for all models (critical)
+# PC axis models with aridity
+m_pc1_ai <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + ai_sc +
+                   (1 | Scientific_Name) + (1 | Plot),
+                 REML = FALSE, data = analysis_grass_cc)
+
+m_pc2_ai <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 + ai_sc +
+                   (1 | Scientific_Name) + (1 | Plot),
+                 REML = FALSE, data = analysis_grass_cc)
+
+m_pc12_ai <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 + ai_sc +
+                    (1 | Scientific_Name) + (1 | Plot),
+                  REML = FALSE, data = analysis_grass_cc)
+
+# Best trait model from your dredge (with aridity already in it)
+m_best_traits <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + sla_sc + 
+                        seed_sc + rgrh_sc +
+                        (1 | Scientific_Name) + (1 | Plot),
+                      REML = FALSE, data = analysis_grass_cc)
+
+# Compare all on the same dataset
+MuMIn::model.sel(m_pc1_ai, m_pc2_ai, m_pc12_ai, m_best_traits)
+
+# How much do the grass PC axes correlate with aridity?
+cor.test(analysis_grass_cc$PC1, analysis_grass_cc$ai_sc)
+cor.test(analysis_grass_cc$PC2, analysis_grass_cc$ai_sc)
+
+# VIF in the winning model
+vif(lm(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 + ai_sc,
+       data = analysis_grass_cc))
+```
+
+SHould proceed with traits and environmental factors, not PCs since there wasnt a clear outcome.
+
+```{r}
+library(tidyverse)
+library(lme4)
+library(MuMIn)
+
+# ── 1. Commit to one dataset upfront ─────────────────────────────────────────
+# All candidate predictors defined here, complete cases applied once
+all_vars <- c("total_fl_mass_ln", "Veg_Mass_ln",
+              "ai_sc", "Rating_2",
+              "sla_sc", "N_sc", "A_sc",
+              "h_max_sc", "seed_sc",
+              "rgrh_sc", "doy_sc",
+              "Scientific_Name", "Plot", "PC1","PC2","PC3")
+
+analysis_grass_cc <- analysis_df_plus_grass %>%
+  select(all_of(all_vars)) %>%
+  drop_na()
+
+cat("n =", nrow(analysis_grass_cc),
+    "| species =", n_distinct(analysis_grass_cc$Scientific_Name), "\n")
+
+# ── 2. Fit candidate models representing biological hypotheses ────────────────
+# Helper to reduce repetition
+re  <- "(1 | Scientific_Name) + (1 | Plot)"
+fit <- function(fx) {
+  lmer(as.formula(paste("total_fl_mass_ln ~", fx, "+", re)),
+       REML = FALSE, na.action = "na.fail", data = analysis_grass_cc)
+}
+
+# H1: Null — consistent allometry, no environmental or trait effects
+m_null        <- fit("Veg_Mass_ln")
+
+# H2: Aridity — climate modifies reproductive output at a given size
+m_aridity     <- fit("Veg_Mass_ln + ai_sc")
+
+# H3: Status — native/invasive origin modifies reproductive output
+m_status      <- fit("Veg_Mass_ln + Rating_2")
+
+# H4: Environment — aridity and origin together
+m_env         <- fit("Veg_Mass_ln + ai_sc + Rating_2")
+
+# H5: Leaf economics — plot-level physiological strategy (SLA, N)
+m_les         <- fit("Veg_Mass_ln + sla_sc + N_sc")
+
+# H6: Leaf economics + photosynthesis
+m_les_A       <- fit("Veg_Mass_ln + sla_sc + N_sc + A_sc")
+
+# H7: Life history — species-level size and reproductive investment
+m_lh          <- fit("Veg_Mass_ln + h_max_sc + seed_sc")
+
+# H8: Aridity + leaf economics — environment mediated by physiology
+m_aridity_les <- fit("Veg_Mass_ln + ai_sc + sla_sc + N_sc")
+
+# H9: Aridity + life history
+m_aridity_lh  <- fit("Veg_Mass_ln + ai_sc + h_max_sc + seed_sc")
+
+# H10: Aridity + all traits (no status)
+m_aridity_all <- fit("Veg_Mass_ln + ai_sc + sla_sc + N_sc + A_sc + 
+                      h_max_sc + seed_sc + rgrh_sc")
+
+# H11: Full model — environment, status, all traits
+m_full        <- fit("Veg_Mass_ln + ai_sc + Rating_2 + sla_sc + N_sc + A_sc + 
+                      h_max_sc + seed_sc + rgrh_sc")
+
+# PC-axis models (without aridity, since they absorb aridity signal)
+m_pc12      <- fit("Veg_Mass_ln + PC1 + PC2")
+m_pc12_ai   <- fit("Veg_Mass_ln + PC1 + PC2 + ai_sc")
+m_pc2 <- fit("Veg_Mass_ln + PC2")
+m_pc123 <- fit("Veg_Mass_ln + PC1 + PC2 + PC3")
+
+ICtab(m_null, m_aridity, m_status, m_env,
+  m_les, m_les_A, m_lh,
+  m_aridity_les, m_aridity_lh,
+  m_aridity_all, m_full,
+  m_pc12, m_pc12_ai)
+# ── 3. Rank all candidate models ──────────────────────────────────────────────
+# Add these to the model.sel() call
+sel_tbl <- model.sel(
+  m_null, m_aridity, m_status, m_env,
+  m_les, m_les_A, m_lh,
+  m_aridity_les, m_aridity_lh,
+  m_aridity_all, m_full,
+  m_pc12, m_pc12_ai          # <-- new
+)
+
+print(sel_tbl, digits = 3)
+
+# Add these to the model.sel() call
+sel_tbl <- model.sel(
+  m_null, m_aridity, m_status, m_env,
+  m_les, m_les_A, m_lh,
+  m_aridity_les, m_aridity_lh,
+  m_aridity_all, m_full,
+  m_pc12, m_pc12_ai          # <-- new
+)
+
+print(sel_tbl, digits = 3)
+
+sel_tbl <- model.sel(
+  m_pc12, m_pc12_ai          # <-- new
+)
+
+print(sel_tbl, digits = 3)
+
+# ── 4. Model average across top models ───────────────────────────────────────
+top <- subset(sel_tbl, delta < 4)
+cat("\nModels within 4 AICc:", nrow(top), "\n")
+
+avg <- model.avg(top)
+summary(avg)
+
+# Coefficient table: full-average estimates + 95% CIs + relative importance
+coef_tbl <- data.frame(
+  estimate  = coef(avg, full = TRUE),
+  confint(avg, full = TRUE)
+) %>%
+  rownames_to_column("term") %>%
+  filter(term != "(Intercept)") %>%
+  mutate(
+    importance = as.numeric(importance(avg))[match(term, names(importance(avg)))],
+    significant = sign(X2.5..) == sign(X97.5..)
+  ) %>%
+  rename(lower_95 = X2.5.., upper_95 = X97.5..) %>%
+  arrange(desc(importance))
+
+print(coef_tbl, digits = 3)
+
+
+lrtest(m_null, m_pc2)
+lrtest(m_pc2, m_pc12)
+lrtest(m_pc12, m_pc123)
+
+
+```
+
+
 
 Testing whether categorical or climate variables are confounding -- LEFT OFF HERE, ASK CLAUDE CONFUSED
 ```{r}
@@ -5661,13 +6011,13 @@ p4 <- ggbiplot(pca, groups = pca_scores_2$Rating, ellipse = TRUE, circle = TRUE)
 #ggsave(here::here("figs/pca_spp.jpg"))
 
 new_names <- c(
-  "Height Growth Rate",
+  "Height RGR",
   "Maximum Height",
   "Leaf N",
   "Flower Date",
   "Seed Mass",
   "Photosynthetic Rate",
-  "Specific Leaf Area"
+  "SLA"
 )
 
 rownames(pca$rotation) <- new_names
@@ -5685,7 +6035,10 @@ p_forb <- ggbiplot(
 # Make the points more transparent
 p_forb$layers[[2]]$aes_params$alpha <- 0.3
 
-p_forb + theme_classic()
+# Find the text layer and replace "Aarea" with the expression
+
+p_forb + 
+  theme_classic()
 
 ggsave(here::here("figs/base_pca_forb.jpg"))
 
@@ -5722,26 +6075,44 @@ analysis_df_forb <- repro_fill_hi_n_narm %>%
                                  , "Rating"
                                  , "Rating_2"
                                  , "Source"))
-
+# ht, rgrh, seed_a, cn, licor, sla, pheno
 ht_plus <- ht %>% 
   mutate(Plant_ID = paste0(Plant_ID,".1"))
 rgrh_plus <- rgrh %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+cn_plus <- cn %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+licor_plus <- licor %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+sla_plus <- sla %>% 
+  mutate(Plant_ID = paste0(Plant_ID,".1"))
+pheno_plus <- pheno %>% 
   mutate(Plant_ID = paste0(Plant_ID,".1"))
 
 analysis_df_plus_forb <- analysis_df_forb %>% 
   left_join(seed_a, by = c("Sp_Code","Population")) %>% 
   left_join(rgrh_plus, by = c("Plant_ID")) %>% 
-  left_join(ht_plus, by = c("Plant_ID", "Sp_Code"))
-
+  left_join(ht_plus, by = c("Plant_ID", "Sp_Code")) |> 
+  left_join(cn_plus, by = c("Plant_ID", "Sp_Code")) |> 
+  left_join(licor_plus, by = c("Plant_ID", "Sp_Code")) |> 
+  left_join(sla_plus, by = c("Plant_ID", "Sp_Code")) |> 
+  left_join(pheno_plus, by = c("Plant_ID", "Sp_Code"))
+  
 # so it is individual data, except for seed mass
 # Return here to figure out models and testing
 # Scale seed mass, height, and growth rate
 # include growth form with raw variables
 # include population
 
-analysis_df_plus_forb$seed_mass_sc <- scale(analysis_df_plus_forb$seed_mass, center = TRUE, scale = TRUE)
-analysis_df_plus_forb$max_rate_ht_sc <- scale(analysis_df_plus_forb$max_rate_ht, center = TRUE, scale = TRUE)
-analysis_df_plus_forb$h_max_sc <- scale(analysis_df_plus_forb$h_max, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$seed_sc <- scale(analysis_df_plus_forb$seed_mass, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$rgrh_sc <- scale(analysis_df_plus_forb$max_rate_ht, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$ht_sc <- scale(analysis_df_plus_forb$h_max, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$doy_sc <- scale(analysis_df_plus_forb$doy, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$A_sc <- scale(analysis_df_plus_forb$A_adj_av, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$N_sc <- scale(analysis_df_plus_forb$N_per, center = TRUE, scale = TRUE)
+analysis_df_plus_forb$sla_sc <- scale(analysis_df_plus_forb$sla_m2_g, center = TRUE, scale = TRUE)
+
+
 
 m_1_2_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + PC2 + PC3 +
               (1 | Scientific_Name) +
@@ -5822,8 +6193,6 @@ ICtab(m_1_2_3
       , mx3
 )
 
-anova(m_3, mV)
-anova(m_3, mx3)
 ## LEFT OFF HERE ##
 
 ## Asked Chat GPT on June 1: "I'm trying to figure out which plant traits best predict or explain the reproductive allometric scaling relationship for 28 different species. The species list is comprised of native and invasive species, grasses and forbs, and come from 1-5 different populations from along a precipitation gradient. I ran a PCA with eight traits that explains 69% of the variation in traits. I then used the PCA axes in linear mixed effects models. The third PC alone axes consistently was part of the best fit model (using ICtab). I broke down the third PC axes into it's top three traits and tried those in different combinations in the model, along with growth habit (forbs v grasses) and population. The result is that I have five models with similar dAIC scores (within 2) with different predictors and I'm not sure how to proceed. The models include natural log of vegetative biomass, maximum height, relative height growth rate, population, and growth habit. How should I proceed?" 
@@ -5831,46 +6200,15 @@ anova(m_3, mx3)
 
 # Now compare PC3 with components, and then bring in ai and functional type
 
-# are the componenets from the individual from averages? 
-
-# TRying to remember why 1|Shelter vs 1|Plot
-# Fit your population aridity model with (1|Plot)
-mxaridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln * ai_sc + 
-                    (1|Scientific_Name) + (1|Plot),
-                  data = analysis_df_plus_forb, REML = TRUE)
-
-m_aridity <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ai_sc + 
-                    (1|Scientific_Name) + (1|Plot),
-                  data = analysis_df_plus_forb, REML = TRUE)
-
-isSingular(m_aridity)   # TRUE means plot variance collapsed to ~0
-VarCorr(m_aridity)      # look at the Plot variance estimate
-
-# ln(R) ~ ln(V)
-mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
-              (1 | Scientific_Name) +
-              (1 | Plot),
-           REML = FALSE,
-              data = analysis_df_plus_forb)
-
-ICtab(
-  mV
-  , mxaridity
-  , m_aridity
-  , m_1_2
-  , m_1_2_3
-  , m_2_3
-  , m_2
-  , m_1
-)
-
 library(MuMIn)
 
+lrtest(mV, m_1)
+
 # Collect your top models in a list
-top_models <- list(mV, m_1, m_1_2, m_2)
+top_models <- list(mV, m_1, m_1_2, m_1_3)
 
 # AIC weights
-aictab <- model.sel(mV, m_1, m_1_2, m_2)
+aictab <- model.sel(mV, m_1, m_1_2, m_1_3)
 print(aictab)   # shows weight, cumulative weight, evidence ratios
 
 # Model averaging across the top set
@@ -5885,6 +6223,119 @@ lrtest(mV,m_1)
 
 ## Stop here for forbs ##
 ```
+Test traits
+
+```{r}
+library(tidyverse)
+library(lme4)
+library(MuMIn)
+
+# ── 1. Commit to one dataset upfront ─────────────────────────────────────────
+# All candidate predictors defined here, complete cases applied once
+all_vars <- c("total_fl_mass_ln", "Veg_Mass_ln",
+              "ai_sc", "Rating_2",
+              "sla_sc", "N_sc", "A_sc",
+              "ht_sc", "seed_sc",
+              "rgrh_sc", "doy_sc",
+              "Scientific_Name", "Plot", "PC1")
+
+analysis_forb_cc <- analysis_df_plus_forb %>%
+  select(all_of(all_vars)) %>%
+  drop_na()
+
+cat("n =", nrow(analysis_forb_cc),
+    "| species =", n_distinct(analysis_forb_cc$Scientific_Name), "\n")
+
+# ── 2. Fit candidate models representing biological hypotheses ────────────────
+# Helper to reduce repetition
+re  <- "(1 | Scientific_Name) + (1 | Plot)"
+fit <- function(fx) {
+  lmer(as.formula(paste("total_fl_mass_ln ~", fx, "+", re)),
+       REML = FALSE, na.action = "na.fail", data = analysis_forb_cc)
+}
+
+# H1: Null — consistent allometry, no environmental or trait effects
+m_null        <- fit("Veg_Mass_ln")
+
+# H2: Aridity — climate modifies reproductive output at a given size
+m_aridity     <- fit("Veg_Mass_ln + ai_sc")
+
+# H3: Status — native/invasive origin modifies reproductive output
+m_status      <- fit("Veg_Mass_ln + Rating_2")
+
+# H4: Environment — aridity and origin together
+m_env         <- fit("Veg_Mass_ln + ai_sc + Rating_2")
+
+# H5: Leaf economics — plot-level physiological strategy (SLA, N)
+m_les         <- fit("Veg_Mass_ln + sla_sc + N_sc")
+
+# H6: Leaf economics + photosynthesis
+m_les_ht       <- fit("Veg_Mass_ln + sla_sc + N_sc + ht_sc")
+
+# H7: Life history — species-level size and reproductive investment
+m_lh          <- fit("Veg_Mass_ln + ht_sc + seed_sc")
+
+m_h          <- fit("Veg_Mass_ln + ht_sc")
+# H8: Aridity + leaf economics — environment mediated by physiology
+m_aridity_les <- fit("Veg_Mass_ln + ai_sc + sla_sc + N_sc")
+
+# H9: Aridity + life history
+m_aridity_lh  <- fit("Veg_Mass_ln + ai_sc + ht_sc + seed_sc")
+
+# H10: Aridity + all traits (no status)
+m_aridity_all <- fit("Veg_Mass_ln + ai_sc + sla_sc + N_sc + A_sc + 
+                      ht_sc + seed_sc + rgrh_sc")
+
+# H11: Full model — environment, status, all traits
+m_full        <- fit("Veg_Mass_ln + ai_sc + Rating_2 + sla_sc + N_sc + A_sc + 
+                      ht_sc + seed_sc + rgrh_sc")
+
+m_pc1        <- fit("Veg_Mass_ln + PC1")
+
+ICtab(m_null, m_aridity, m_status, m_env,
+  m_les, m_les_ht, m_lh,
+  m_aridity_les, m_aridity_lh,
+  m_aridity_all, m_full, m_pc1, m_h)
+
+# ── 3. Rank all candidate models ──────────────────────────────────────────────
+sel_tbl <- model.sel(
+  m_null, m_aridity, m_status, m_env,
+  m_les, m_les_ht, m_lh,
+  m_aridity_les, m_aridity_lh,
+  m_aridity_all, m_full, m_pc1, m_h
+)
+
+print(sel_tbl, digits = 3)
+
+# ── 4. Model average across top models ───────────────────────────────────────
+top <- subset(sel_tbl, delta < 4)
+cat("\nModels within 4 AICc:", nrow(top), "\n")
+
+avg <- model.avg(top)
+summary(avg)
+
+# Coefficient table: full-average estimates + 95% CIs + relative importance
+coef_tbl <- data.frame(
+  estimate  = coef(avg, full = TRUE),
+  confint(avg, full = TRUE)
+) %>%
+  rownames_to_column("term") %>%
+  filter(term != "(Intercept)") %>%
+  mutate(
+    importance = as.numeric(importance(avg))[match(term, names(importance(avg)))],
+    significant = sign(X2.5..) == sign(X97.5..)
+  ) %>%
+  rename(lower_95 = X2.5.., upper_95 = X97.5..) %>%
+  arrange(desc(importance))
+
+print(coef_tbl, digits = 3)
+
+
+
+```
+
+
+
 
 
 
