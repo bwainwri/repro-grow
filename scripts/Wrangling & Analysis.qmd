@@ -5389,16 +5389,16 @@ tibble(
 
 
 # ── Step 3: Variance partitioning ─────────────────────────────────────────────
-cat("\n=== 3. Variance partitioning (marginal R²) ===\n")
+#cat("\n=== 3. Variance partitioning (marginal R²) ===\n")
 
-pr2 <- partR2(m_full,
-              partvars = c("PC1", "PC2", "ai_sc", "Rating_2"),
-              R2_type  = "marginal",
-              nboot    = 1000,
-              CI       = 0.95,
-              data     = analysis_df_plus_grass_ltd)
+#pr2 <- partR2(m_full,
+#              partvars = c("PC1", "PC2", "ai_sc", #"Rating_2"),
+#              R2_type  = "marginal",
+#              nboot    = 1000,
+#              CI       = 0.95,
+#              data     = analysis_df_plus_grass_ltd)
 
-print(pr2)
+# print(pr2)
 
 
 # ── Step 4: Within-group models by native status ───────────────────────────────
@@ -5433,28 +5433,28 @@ fit_within <- function(df_sub, group_label) {
   bind_cols(tibble(group = group_label), result)
 }
 
-cat("\n=== 4. Within-group models by Rating_2 ===\n")
-analysis_df_plus_grass_ltd %>%
-  group_by(Rating_2) %>%
-  group_map(~ fit_within(.x, .y$Rating_2)) %>%
-  bind_rows() %>%
-  mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
-  print()
+#cat("\n=== 4. Within-group models by Rating_2 ===\n")
+#analysis_df_plus_grass_ltd %>%
+#  group_by(Rating_2) %>%
+#  group_map(~ fit_within(.x, .y$Rating_2)) %>%
+#  bind_rows() %>%
+#  mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
+#  print()
 
 # Visualization
-ggplot(analysis_df_plus_grass_ltd, aes(x = PC1, y = total_fl_mass_ln, color = Rating_2)) +
-  geom_point(alpha = 0.35, size = 1.2) +
-  geom_smooth(method = "lm", se = TRUE) +
-  labs(title = "Reproductive allometry ~ PC1 by native status (grasses)",
-       x = "PC1", y = "ln(Reproductive biomass)", color = "Status") +
-  theme_bw()
+#ggplot(analysis_df_plus_grass_ltd, aes(x = PC1, y = #total_fl_mass_ln, color = Rating_2)) +
+#  geom_point(alpha = 0.35, size = 1.2) +
+#  geom_smooth(method = "lm", se = TRUE) +
+#  labs(title = "Reproductive allometry ~ PC1 by native #status (grasses)",
+#       x = "PC1", y = "ln(Reproductive biomass)", color = #"Status") +
+#  theme_bw()
 
-ggplot(analysis_df_plus_grass_ltd, aes(x = PC2, y = total_fl_mass_ln, color = Rating_2)) +
-  geom_point(alpha = 0.35, size = 1.2) +
-  geom_smooth(method = "lm", se = TRUE) +
-  labs(title = "Reproductive allometry ~ PC2 by native status (grasses)",
-       x = "PC2", y = "ln(Reproductive biomass)", color = "Status") +
-  theme_bw()
+#ggplot(analysis_df_plus_grass_ltd, aes(x = PC2, y = #total_fl_mass_ln, color = Rating_2)) +
+#  geom_point(alpha = 0.35, size = 1.2) +
+#  geom_smooth(method = "lm", se = TRUE) +
+#  labs(title = "Reproductive allometry ~ PC2 by native #status (grasses)",
+#       x = "PC2", y = "ln(Reproductive biomass)", color = #"Status") +
+#  theme_bw()
 
 re <- "(1 | Scientific_Name) + (1 | Plot)"
 fit <- function(fx) {
@@ -5947,362 +5947,372 @@ library(MuMIn)
 lrtest(mV, m_1)
 
 # Collect your top models in a list
-top_models <- list(mV, m_1, m_1_2, m_1_3)
+top_models <- list(mV, m_1, m_1_2, m_1_3, mx1)
 
 # AIC weights
-aictab <- model.sel(mV, m_1, m_1_2, m_1_3)
+aictab <- model.sel(mV, m_1, m_1_2, m_1_3, mx1)
 print(aictab)   # shows weight, cumulative weight, evidence ratios
 
 # Model averaging across the top set
 avg <- model.avg(aictab)
 summary(avg)    # full vs. conditional averaged coefficients + CIs
 
-?model.avg
-
-lrtest(mV,m_1)
-
 # Now test main traits of PC1 vs mV and m_1
 
 ## Stop here for forbs ##
 ```
-Test traits
 
+PC vs traits
 ```{r}
-library(tidyverse)
-library(lme4)
-library(MuMIn)
+summary(analysis_df_plus_forb)
 
-# ── 1. Commit to one dataset upfront ─────────────────────────────────────────
-# All candidate predictors defined here, complete cases applied once
-all_vars <- c("total_fl_mass_ln", "Veg_Mass_ln",
-              "ai_sc", "Rating_2",
-              "sla_sc", "N_sc", "A_sc",
-              "ht_sc", "seed_sc",
-              "rgrh_sc", "doy_sc",
-              "Scientific_Name", "Plot", "PC1")
-
-analysis_forb_cc <- analysis_df_plus_forb %>%
-  select(all_of(all_vars)) %>%
-  drop_na()
-
-cat("n =", nrow(analysis_forb_cc),
-    "| species =", n_distinct(analysis_forb_cc$Scientific_Name), "\n")
-
-# ── Step 2: Check collinearity before building global model ───────────────────
-continuous_preds <- c("A_sc", "sla_sc", "N_sc",
-                      "ht_sc", "doy_sc", "seed_sc","rgrh_sc", "ai_sc")
-
-cor_matrix <- cor(analysis_forb_cc[, continuous_preds], use = "complete.obs")
-round(cor_matrix, 2)
-# seed mass and Leaf N are highly correlated at 0.61, make sure they're not in the same model
-
-
-# Flag any strongly correlated pairs
-as.data.frame(as.table(cor_matrix)) %>%
-  filter(Var1 < Var2, abs(Freq) > 0.65) %>%
-  arrange(desc(abs(Freq)))
-
-# VIF check via lm (faster than lmer for this diagnostic)
-vif(lm(total_fl_mass_ln ~ Veg_Mass_ln + A_sc + sla_sc + N_sc +
-         ht_sc + doy_sc + seed_sc + rgrh_sc + ai_sc + Rating_2,
-       data = analysis_forb_cc))
-# VIF > 5: consider dropping; > 10: serious problem
-
-
-# ── 2. Fit candidate models representing biological hypotheses ────────────────
-# Helper to reduce repetition
-re  <- "(1 | Scientific_Name) + (1 | Plot)"
-fit <- function(fx) {
-  lmer(as.formula(paste("total_fl_mass_ln ~", fx, "+", re)),
-       REML = FALSE, na.action = "na.fail", data = analysis_forb_cc)
-}
-
-# H1: Null — consistent allometry, no environmental or trait effects
-m_null        <- fit("Veg_Mass_ln")
-
-# H2: Aridity — climate modifies reproductive output at a given size
-m_aridity     <- fit("Veg_Mass_ln + ai_sc")
-
-# H3: Status — native/invasive origin modifies reproductive output
-m_status      <- fit("Veg_Mass_ln + Rating_2")
-
-# H4: Environment — aridity and origin together
-m_env         <- fit("Veg_Mass_ln + ai_sc + Rating_2")
-
-# H5: Leaf economics — plot-level physiological strategy (SLA, N)
-m_les         <- fit("Veg_Mass_ln + sla_sc + N_sc")
-
-# H6: Leaf economics + photosynthesis
-m_les_a       <- fit("Veg_Mass_ln + sla_sc + N_sc + A_sc")
-
-# H7: Life history — species-level size and reproductive investment
-m_lh          <- fit("Veg_Mass_ln + ht_sc + seed_sc")
-
-# H8: PC1 at individual level
-m_h          <- fit("Veg_Mass_ln + ht_sc")
-
-# H9: PC1 continued
-m_hp          <- fit("Veg_Mass_ln + ht_sc + doy_sc")
-
-# H10: all traits (no status)
-m_all <- fit("Veg_Mass_ln + sla_sc + A_sc + 
-                      ht_sc + seed_sc + rgrh_sc")
-
-# H11: Full model — environment, status, all traits
-m_full        <- fit("Veg_Mass_ln + ai_sc + Rating_2 + sla_sc + A_sc + 
-                      ht_sc + seed_sc + rgrh_sc")
-
-m_pc1        <- fit("Veg_Mass_ln + PC1")
-
-ICtab(m_null, m_aridity, m_status, m_env,
-  m_les, m_les_a, m_lh, m_h,
- m_hp, m_all, m_full, m_pc1)
-
-# ── 3. Rank all candidate models ──────────────────────────────────────────────
-sel_tbl <- model.sel(
-  m_hp, m_lh, m_h, m_pc1, m_all
-)
-
-print(sel_tbl, digits = 3)
-
-# ── 4. Model average across top models ───────────────────────────────────────
-top <- subset(sel_tbl, delta < 4)
-cat("\nModels within 4 AICc:", nrow(top), "\n")
-
-avg <- model.avg(top)
-summary(avg)
-
-# Coefficient table: full-average estimates + 95% CIs + relative importance
-#coef_tbl <- data.frame(
-#  estimate  = coef(avg, full = TRUE),
-#  confint(avg, full = TRUE)
-#) %>%
-#  rownames_to_column("term") %>%
-#  filter(term != "(Intercept)") %>%
-#  mutate(
-#    importance = as.numeric(importance(avg))[match(term, #names(importance(avg)))],
-#    significant = sign(X2.5..) == sign(X97.5..)
-#  ) %>%
-#  rename(lower_95 = X2.5.., upper_95 = X97.5..) %>%
-#  arrange(desc(importance))
-
-# print(coef_tbl, digits = 3)
-
-lrtest(m_null,m_h)
-lrtest(m_h, m_hp)
+#PC1 includes (highest loading to lowest): max height, first flower date, sla, leaf n, rgrh
 
 analysis_df_plus_forb_ltd <- analysis_df_plus_forb |> 
   select(
-    total_fl_mass_ln,
-    Veg_Mass_ln,
-    Scientific_Name,
-    Plot,
-    ht_sc,
-    doy_sc
-  ) |> 
-  drop_na()
-summary(analysis_df_plus_forb_ltd)
-mV_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + (1|Scientific_Name) + (1|Plot), REML = FALSE, data = analysis_df_plus_forb_ltd)
+    total_fl_mass_ln, Veg_Mass_ln, ht_sc, Scientific_Name, Plot, doy_sc, sla_sc, N_sc, rgrh_sc, PC1, PC2, PC3, Rating_2
+  ) |> drop_na()
 
-m_h_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc + (1|Scientific_Name) + (1|Plot), REML = FALSE, data = analysis_df_plus_forb_ltd)
-
-m_hp_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc + doy_sc + (1|Scientific_Name) + (1|Plot), REML = FALSE, data = analysis_df_plus_forb_ltd)
-
-lrtest(mV_full,m_h_full)
-lrtest(m_h_full, m_hp_full)
-
-m_h_REML <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc + (1|Scientific_Name) + (1|Plot), REML = TRUE, data = analysis_df_plus_forb_ltd)
-summary(m_h_REML)
-
-m_hp_REML_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc + doy_sc + (1|Scientific_Name) + (1|Plot), REML = TRUE, data = analysis_df_plus_forb)
-summary(m_hp)
-
-
-```
-
-
-
-
-
-
-Testing whether categorical or climate variables are confounding
-```{r}
-library(tidyverse)
-library(lme4)
-library(lmerTest)   # p-values for lmer via Satterthwaite df
-library(MuMIn) 
-#install.packages("partR2") # r.squaredGLMM()
-library(partR2)     # variance partitioning for mixed models
-library(car)        # Type III ANOVA
-
-# ── Baseline model ─────────────────────────────────────────────────────────────
-m_3 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
+mV <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
               (1 | Scientific_Name) +
               (1 | Plot),
             REML = FALSE,
-            data = analysis_df_plus)
+              data = analysis_df_plus_forb_ltd)
 
+m_h <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# ── Step 1: Document correlations between PC3 and confounders ──────────────────
+mxh <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ht_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# 1a. Climate (continuous)
-cat("=== 1a. PC3 ~ ai_sc ===\n")
-print(cor.test(analysis_df_plus$PC3, analysis_df_plus$ai_sc))
-# correlation 38%
+m_s <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + sla_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# graph in scatterplot
-library(tidyverse)
+mxs <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*sla_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# Compute correlation stats for the annotation
-cor_res <- cor.test(analysis_df_plus$PC3, analysis_df_plus$ai_sc)
-r_val   <- round(cor_res$estimate, 3)
-p_label <- if (cor_res$p.value < 0.001) "p < 0.001" else paste0("p = ", round(cor_res$p.value, 3))
-ann     <- paste0("r = ", r_val
-                  #, "\n", p_label
-                  )
+m_p <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + doy_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-ggplot(analysis_df_plus, aes(x = ai_sc, y = PC3)) +
-  geom_point(
-    color = viridis::viridis(1),
-    alpha = 0.50,
-    size  = 1.8,
-    shape = 16
-  ) +
-  geom_smooth(
-    method    = "lm",
-    se        = TRUE,
-    color     = viridis::viridis(1),
-    fill      = viridis::viridis(1),
-    alpha     = 0.15,
-    linewidth = 0.9
-  ) +
-  annotate(
-    "text",
-    x        = Inf, y = Inf,
-    label    = ann,
-    hjust    = 1.1, vjust = 1.5,
-    size     = 3.8
-  ) +
-  labs(
-    x        = "Aridity index (scaled)",
-    y        = "PC3"
-  ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    panel.grid.major = element_line( linewidth = 0.4),
-    panel.grid.minor = element_blank(),
-    plot.background  = element_rect(color = NA),
-    panel.background = element_rect(color = NA)
-  )
+mxp <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*doy_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-ggsave(here::here("figs/PC3_ai_corr.jpg"), width = 7, height = 4)
+m_n <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + N_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# 1b. Native status
-cat("\n=== 1b. PC3 ~ Native_Status ===\n")
-print(t.test(PC3 ~ Native_Status, data = analysis_df_plus))
-#there is a true difference in PC3 means between native and nonnative
+mxn <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*N_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# 1c. Functional type
-cat("\n=== 1c. PC3 ~ Growth_Habit ===\n")
-print(t.test(PC3 ~ Growth_Habit, data = analysis_df_plus))
-#print(summary(aov_gh))
-#print(TukeyHSD(aov_gh))
-# there is a true difference in PC3 means between grasses and forbs
+m_r <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + rgrh_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
 
-# Visualization
-confounder_labels <- c(
-  Native_Status = "Native-2",
-  Growth_Habit  = "Functional Type"
+mxr <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*rgrh_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
+
+m_1 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + 
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_ltd)
+
+ICtab(m_1
+      , mV
+      , m_h
+      , mxh
+      , m_s
+      , mxs
+      , m_p
+      , mxp
+      , m_n
+      , mxn
+      , m_r
+      , mxr
 )
 
-analysis_df_plus %>%
-  pivot_longer(cols = c(Native_Status, Growth_Habit),
-               names_to = "confounder", values_to = "level") %>%
-  ggplot(aes(x = level, y = PC3, fill = level)) +
+# Collect your top models in a list
+top_models <- list(m_h, m_1, mxh)
+
+# AIC weights
+aictab <- model.sel(m_h, m_1, mxh)
+print(aictab)   # shows weight, cumulative weight, evidence ratios
+
+# Model averaging across the top set
+avg <- model.avg(aictab)
+summary(avg)    # full vs. conditional averaged coefficients + CIs
+
+analysis_df_plus_forb_1 <- analysis_df_plus_forb |> 
+  select(total_fl_mass_ln, Veg_Mass_ln, ht_sc, PC1, Scientific_Name, Plot, Growth_2, Rating_2, ai_sc) |> 
+  drop_na()
+m_1_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC1 + 
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_1)
+
+mV_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_1)
+
+m_h_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_1)
+mxh_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln*ht_sc +
+              (1 | Scientific_Name) +
+              (1 | Plot),
+            REML = FALSE,
+              data = analysis_df_plus_forb_1)
+
+ICtab(mV_full,m_1_full,m_h_full, mxh_full)
+
+aictab <- model.sel(mV_full,m_1_full,m_h_full, mxh_full)
+print(aictab)   # shows weight, cumulative weight, evidence ratios
+
+lrtest(mV_full,m_1_full)
+lrtest(mV_full,m_h_full)
+lrtest(m_h_full,mxh_full)
+
+```
+Check confounding variables
+
+```{r}
+library(tidyverse)
+library(lme4)
+library(lmerTest)
+library(MuMIn)
+library(partR2)
+
+# ── Baseline model ─────────────────────────────────────────────────────────────
+m_h_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc +
+                   (1 | Scientific_Name) + (1 | Plot),
+                 REML = FALSE,
+                 data = analysis_df_plus_forb_1)
+
+
+# ── Step 1: Document correlations between ht_sc and confounders ───────────────
+
+# 1a. Height ~ aridity
+cat("=== 1a. ht_sc ~ ai_sc ===\n")
+print(cor.test(analysis_df_plus_forb_1$ht_sc, analysis_df_plus_forb_1$ai_sc))
+
+# 1b. Height ~ native status
+cat("\n=== 1b. ht_sc ~ Rating_2 ===\n")
+aov_rating <- aov(ht_sc ~ Rating_2, data = analysis_df_plus_forb_1)
+print(summary(aov_rating))
+print(TukeyHSD(aov_rating))
+
+# 1c. Height ~ growth habit (Growth_2)
+cat("\n=== 1c. ht_sc ~ Growth_2 (2 levels) ===\n")
+print(t.test(ht_sc ~ Growth_2, data = analysis_df_plus_forb_1))
+
+# Visualization
+analysis_df_plus_forb_1 %>%
+  pivot_longer(cols = c(Rating_2, Growth_2),
+               names_to = "variable", values_to = "group") %>%
+  ggplot(aes(x = group, y = ht_sc, fill = group)) +
   geom_boxplot(alpha = 0.7) +
-  facet_wrap(~ confounder,
-             scales   = "free_x",
-             labeller = labeller(confounder = confounder_labels)) +
-  scale_fill_viridis_d() +
-  labs(y = "PC3", x = NULL) +
-  theme_bw() +
-  theme(legend.position = "none")
+  facet_wrap(~ variable, scales = "free_x") +
+  labs(title = "Height by potential confounders", y = "Height (scaled)", x = NULL) +
+  theme_bw() + theme(legend.position = "none")
 
-ggsave(here::here("figs/confounding graph.jpg"), width = 7, height = 4)
+ggplot(analysis_df_plus_forb_1, aes(x = ai_sc, y = ht_sc)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Height vs. aridity", x = "Aridity index (scaled)", y = "Height (scaled)") +
+  theme_bw()
 
-# change names and colors
-# Add PC3 values to the side
 
-# ── Step 2: Full mixed model with confounders ──────────────────────────────────
+# ── Step 2: Full model with confounders ────────────────────────────────────────
 
-m_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC3 +
-                 ai_sc + Native_Status + Growth_Habit +
-                 (1 | Scientific_Name) +
-                 (1 | Plot),
+m_full <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc +
+                 ai_sc + Rating_2 + Growth_2 +
+                 (1 | Scientific_Name) + (1 | Plot),
                REML = FALSE,
-               data = analysis_df_plus)
+               data = analysis_df_plus_forb_1)
 
 cat("\n=== 2a. Baseline model summary ===\n")
-print(summary(m_3))
+print(summary(m_h_full))
 
 cat("\n=== 2b. Full model summary ===\n")
 print(summary(m_full))
 
-# Type III tests with Satterthwaite df (requires lmerTest)
 cat("\n=== 2c. Type III ANOVA — full model ===\n")
 print(anova(m_full, type = "III"))
 
-# Coefficient stability: the key diagnostic
-cat("\n=== 2d. PC3 coefficient: baseline vs. full model ===\n")
+# Coefficient stability: key diagnostic
+cat("\n=== 2d. ht_sc coefficient: baseline vs. full model ===\n")
 tibble(
   model    = c("Baseline", "Full (+ confounders)"),
-  estimate = c(fixef(m_3)["PC3"],   fixef(m_full)["PC3"]),
-  SE       = c(sqrt(diag(vcov(m_3)))["PC3"], sqrt(diag(vcov(m_full)))["PC3"]),
-  p        = c(summary(m_3)$coef["PC3",    "Pr(>|t|)"],
-               summary(m_full)$coef["PC3", "Pr(>|t|)"])
+  estimate = c(fixef(m_h_full)["ht_sc"], fixef(m_full)["ht_sc"]),
+  SE       = c(sqrt(diag(vcov(m_h_full)))["ht_sc"],
+               sqrt(diag(vcov(m_full)))["ht_sc"]),
+  p        = c(summary(m_h_full)$coef["ht_sc", "Pr(>|t|)"],
+               summary(m_full)$coef["ht_sc",  "Pr(>|t|)"])
 ) %>%
   mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
   print()
 
-# LRT: does adding confounders improve the model?
 cat("\n=== 2e. Likelihood ratio test: baseline vs. full ===\n")
-print(anova(m_3, m_full))
+print(anova(m_h_full, m_full))
 
-# Marginal and conditional R² for both models
 cat("\n=== 2f. R² comparison ===\n")
 tibble(
   model       = c("Baseline", "Full (+ confounders)"),
-  R2_marginal = c(r.squaredGLMM(m_3)[1, "R2m"],    r.squaredGLMM(m_full)[1, "R2m"]),
-  R2_cond     = c(r.squaredGLMM(m_3)[1, "R2c"],    r.squaredGLMM(m_full)[1, "R2c"])
+  R2_marginal = c(r.squaredGLMM(m_h_full)[1, "R2m"],
+                  r.squaredGLMM(m_full)[1,  "R2m"]),
+  R2_cond     = c(r.squaredGLMM(m_h_full)[1, "R2c"],
+                  r.squaredGLMM(m_full)[1,  "R2c"])
 ) %>%
   mutate(across(where(is.numeric), \(x) round(x, 3))) %>%
   print()
 
 
-# ── Step 3: Variance partitioning with partR2 ──────────────────────────────────
-# partR2 computes semi-partial R² for each predictor (or set) within a mixed model.
-# Using marginal R² isolates fixed-effect contributions, independent of random structure.
-# Note: set nboot = 1000 for final analysis; 100 is fine for exploration.
-
+# ── Step 3: Variance partitioning ─────────────────────────────────────────────
 cat("\n=== 3. Variance partitioning (marginal R²) ===\n")
 
-# pr2 <- partR2(m_full,
-#              partvars = c("PC3", "ai_sc", "Native_Status", "Growth_Habit"),
-#              R2_type  = "marginal",
-#              nboot    = 1000,
-#              CI       = 0.95,
-#              data     = analysis_df_plus)
-write.csv(as.data.frame(print(pr2)),here::here("data/pr2_confounding.csv"))
-pr2 <- read_csv(here::here("data/pr2_confounding.csv"))
-pr2
+pr2 <- partR2(m_full,
+              partvars = c("ht_sc", "ai_sc", "Rating_2", "Growth_2"),
+              R2_type  = "marginal",
+              nboot    = 1000,
+              CI       = 0.95,
+              data     = analysis_df_plus_forb_1)
+
 print(pr2)
 
 
-forestplot(pr2)  # uncomment for a tidy visual of unique R² + CIs
+# ── Step 4: Within-group models ───────────────────────────────────────────────
+fit_within <- function(df_sub, group_label) {
+  result <- tryCatch({
+    m <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc +
+                (1 | Scientific_Name) + (1 | Plot),
+              REML = FALSE, data = df_sub)
+    tibble(
+      model_type = "lmer",
+      n          = nrow(df_sub),
+      n_sp       = n_distinct(df_sub$Scientific_Name),
+      ht_coef    = fixef(m)["ht_sc"],
+      ht_se      = sqrt(diag(vcov(m)))["ht_sc"],
+      ht_p       = summary(m)$coef["ht_sc", "Pr(>|t|)"]
+    )
+  }, error = function(e) {
+    warning(paste("lmer failed for", group_label, "— falling back to lm():", e$message))
+    m <- lm(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc, data = df_sub)
+    s <- summary(m)
+    tibble(
+      model_type = "lm (fallback)",
+      n          = nrow(df_sub),
+      n_sp       = n_distinct(df_sub$Scientific_Name),
+      ht_coef    = coef(m)["ht_sc"],
+      ht_se      = s$coef["ht_sc", "Std. Error"],
+      ht_p       = s$coef["ht_sc", "Pr(>|t|)"]
+    )
+  })
+  bind_cols(tibble(group = group_label), result)
+}
 
+# 4a. Within Rating_2
+cat("\n=== 4a. Within-group models: Rating_2 ===\n")
+analysis_df_plus_forb_1 %>%
+  group_by(Rating_2) %>%
+  group_map(~ fit_within(.x, .y$Rating_2)) %>%
+  bind_rows() %>%
+  mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
+  print()
+
+# 4b. Within Growth_2
+cat("\n=== 4b. Within-group models: Growth_2 ===\n")
+analysis_df_plus_forb_1 %>%
+  group_by(Growth_2) %>%
+  group_map(~ fit_within(.x, .y$Growth_2)) %>%
+  bind_rows() %>%
+  mutate(across(where(is.numeric), \(x) round(x, 4))) %>%
+  print()
+
+# Visualization
+ggplot(analysis_df_plus_forb_1,
+       aes(x = ht_sc, y = total_fl_mass_ln, color = Rating_2)) +
+  geom_point(alpha = 0.35, size = 1.2) +
+  geom_smooth(method = "lm", se = TRUE) +
+  facet_wrap(~ Growth_2) +
+  labs(title = "Reproductive allometry ~ height within functional groups",
+       x = "Height (scaled)", y = "ln(Reproductive biomass)",
+       color = "Native status") +
+  theme_bw()
+
+m_h_full_REML <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + ht_sc +
+                   (1 | Scientific_Name) + (1 | Plot),
+                 REML = TRUE,
+                 data = analysis_df_plus_forb_1)
+summary(m_h_full_REML)
 ```
 
+#### Forb figure
 
+```{r}
+library(ggeffects)
+library(patchwork)
+
+# Panel A: allometry colored by height
+p_allom <- ggplot(analysis_df_plus_forb_1,
+                  aes(x = Veg_Mass_ln, y = total_fl_mass_ln, color = ht_sc)) +
+  geom_point(alpha = 0.4, size = 1.2) +
+  geom_line(data = as.data.frame(ggpredict(m_h_full_REML, terms = "Veg_Mass_ln [all]")),
+            aes(x = x, y = predicted), color = "black", linewidth = 1, inherit.aes = FALSE) +
+  scale_color_viridis_c(name = "Height\n(scaled)", option = "viridis") +
+  labs(x = "ln(Vegetative mass)", y = "ln(Reproductive mass)") +
+  theme_classic()
+
+# Panel B: marginal effect of height
+pred_ht <- ggpredict(m_h_full_REML, terms = "ht_sc [all]")
+
+p_ht <- ggplot(pred_ht, aes(x = x, y = predicted)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = 0.2, fill = "grey40") +
+  geom_line(linewidth = 1) +
+  geom_rug(data = analysis_df_plus_forb_1, aes(x = ht_sc),
+           alpha = 0.3, sides = "b", inherit.aes = FALSE) +
+  labs(x = "Height (scaled)",
+       y = "ln(Reproductive mass) [marginal]") +
+  theme_classic()
+
+p_allom | p_ht
+ggsave(here::here("figs/forb_model_effects.jpg"), width = 7, height = 3.5)
+
+
+
+```
 
 Make a graph of predicted values one panel is PC3 lines
 
