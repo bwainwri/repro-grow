@@ -1906,6 +1906,7 @@ repro_fill_hi_n_narm$pp_dif_sc <- scale(repro_fill_hi_n_narm$precip_dif, center 
 repro_grass <- repro_fill_hi_n_narm %>% 
   filter(Growth_Habit == "Grass")
 
+
 # When comparing different fixed effects, use REML = false. Then use REML true for model estimates and assumptions. Also use REML false for anovas and likelihood ratio tests (anything model comparison)
 # When comparing same fixed effects but different random effects, use REML true
 
@@ -2338,6 +2339,66 @@ pg
 
 repro_fill_hi_n_narm$group <- repro_fill_hi_n_narm$Growth_Habit
 
+# two sample t-test for invasive vs non-native ln(V)
+library(tidyverse)
+library(car)  # for Levene's test
+
+# ── 1. Summary statistics ──────────────────────────────────────────────────
+repro_grass %>%
+  group_by(Rating_2) %>%
+  summarise(
+    n         = n(),
+    n_species = n_distinct(Scientific_Name),
+    mean      = mean(Veg_Mass_ln, na.rm = TRUE),
+    SD        = sd(Veg_Mass_ln, na.rm = TRUE),
+    median    = median(Veg_Mass_ln, na.rm = TRUE),
+    min       = min(Veg_Mass_ln, na.rm = TRUE),
+    max       = max(Veg_Mass_ln, na.rm = TRUE),
+    range     = max - min
+  )
+
+# ── 2a. Individual-level test (note: pseudoreplicated) ────────────────────
+cat("=== Welch t-test (individual observations — pseudoreplicated) ===\n")
+t.test(Veg_Mass_ln ~ Rating_2, data = repro_grass)
+
+cat("\n=== Levene's test for variance equality (individual obs) ===\n")
+leveneTest(Veg_Mass_ln ~ as.factor(Rating_2), data = repro_grass)
+
+# ── 2b. Species-mean level test (accounts for pseudoreplication) ──────────
+species_means <- repro_grass %>%
+  group_by(Scientific_Name, Rating_2) %>%
+  summarise(mean_veg = mean(Veg_Mass_ln, na.rm = TRUE),
+            .groups = "drop")
+
+cat("\n=== Welch t-test on species means (pseudoreplication-corrected) ===\n")
+t.test(mean_veg ~ Rating_2, data = species_means)
+
+cat("\n=== Levene's test on species means ===\n")
+leveneTest(mean_veg ~ as.factor(Rating_2), data = species_means)
+
+# ── 3. Visualization ───────────────────────────────────────────────────────
+p1 <- ggplot(repro_grass, aes(x = Rating_2, y = Veg_Mass_ln, fill = Rating_2)) +
+  geom_violin(alpha = 0.4, trim = FALSE) +
+  geom_boxplot(width = 0.15, alpha = 0.8, outlier.shape = NA) +
+  geom_jitter(width = 0.08, alpha = 0.25, size = 1) +
+  scale_fill_viridis_d(begin = 0.2, end = 0.8, guide = "none") +
+  labs(title = "Individual observations",
+       x = NULL, y = "ln(Vegetative mass)") +
+  theme_classic()
+
+p2 <- ggplot(species_means, aes(x = Rating_2, y = mean_veg, fill = Rating_2)) +
+  geom_boxplot(alpha = 0.7, width = 0.4) +
+  geom_jitter(width = 0.08, alpha = 0.6, size = 2) +
+  scale_fill_viridis_d(begin = 0.2, end = 0.8, guide = "none") +
+  labs(title = "Species means",
+       x = NULL, y = "ln(Vegetative mass)") +
+  theme_classic()
+
+px <- p1 | p2
+
+ggsave(here::here("figs/invasive_veg_grass.jpg"))
+
+
 rm(mxrxc
       , mxr_c
       , m_r_c 
@@ -2669,6 +2730,68 @@ p3
 # Go back and make another map of CA SPEI, maybe even side by side with precip
 
 ggsave(here::here("figs/model_slopes_1.jpg"),p3, width = 7, height = 4)
+
+# two sample t-test for veg size
+library(tidyverse)
+library(car)  # for Levene's test
+
+# ── 1. Summary statistics ──────────────────────────────────────────────────
+repro_forb %>%
+  group_by(Native_Status) %>%
+  summarise(
+    n         = n(),
+    n_species = n_distinct(Scientific_Name),
+    mean      = mean(Veg_Mass_ln, na.rm = TRUE),
+    SD        = sd(Veg_Mass_ln, na.rm = TRUE),
+    median    = median(Veg_Mass_ln, na.rm = TRUE),
+    min       = min(Veg_Mass_ln, na.rm = TRUE),
+    max       = max(Veg_Mass_ln, na.rm = TRUE),
+    range     = max - min
+  )
+
+# ── 2a. Individual-level test (note: pseudoreplicated) ────────────────────
+cat("=== Welch t-test (individual observations — pseudoreplicated) ===\n")
+t.test(Veg_Mass_ln ~ Native_Status, data = repro_forb)
+
+cat("\n=== Levene's test for variance equality (individual obs) ===\n")
+leveneTest(Veg_Mass_ln ~ as.factor(Native_Status), data = repro_forb)
+
+# ── 2b. Species-mean level test (accounts for pseudoreplication) ──────────
+species_means <- repro_forb %>%
+  group_by(Scientific_Name, Native_Status) %>%
+  summarise(mean_veg = mean(Veg_Mass_ln, na.rm = TRUE),
+            .groups = "drop")
+
+cat("\n=== Welch t-test on species means (pseudoreplication-corrected) ===\n")
+t.test(mean_veg ~ Native_Status, data = species_means)
+
+cat("\n=== Levene's test on species means ===\n")
+leveneTest(mean_veg ~ as.factor(Native_Status), data = species_means)
+
+# ── 3. Visualization ───────────────────────────────────────────────────────
+p1 <- ggplot(repro_forb, aes(x = Native_Status, y = Veg_Mass_ln, fill = Native_Status)) +
+  geom_violin(alpha = 0.4, trim = FALSE) +
+  geom_boxplot(width = 0.15, alpha = 0.8, outlier.shape = NA) +
+  geom_jitter(width = 0.08, alpha = 0.25, size = 1) +
+  scale_fill_viridis_d(begin = 0.2, end = 0.8, guide = "none") +
+  labs(title = "Individual observations",
+       x = NULL, y = "ln(Vegetative mass)") +
+  theme_classic()
+
+p2 <- ggplot(species_means, aes(x = Native_Status, y = mean_veg, fill = Native_Status)) +
+  geom_boxplot(alpha = 0.7, width = 0.4) +
+  geom_jitter(width = 0.08, alpha = 0.6, size = 2) +
+  scale_fill_viridis_d(begin = 0.2, end = 0.8, guide = "none") +
+  labs(title = "Species means",
+       x = NULL, y = "ln(Vegetative mass)") +
+  theme_classic()
+
+p1 | p2
+
+pf <- p1 | p2
+
+
+ggsave(here::here("figs/invasive_veg_forb.jpg"), pf)
 
 rm(mxg2_a
       , m_g2_a
@@ -5470,6 +5593,12 @@ m_full     <- fit("Veg_Mass_ln + PC2 + Rating_2 + ai_sc + PC1")
 
 model.sel(m_base, m_plus_ai, m_plus_pc1, m_full)
 
+m_final <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 + Rating_2 + PC1 + (1|Scientific_Name) + (1|Plot), REML = FALSE, data = analysis_df_plus_grass)
+summary(m_final)
+m_2 <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 + (1|Scientific_Name) + (1|Plot), REML = FALSE, data = analysis_df_plus_grass)
+
+ICtab(m_final,m_2)
+
 m_final <- lmer(total_fl_mass_ln ~ Veg_Mass_ln + PC2 + Rating_2 + PC1 + (1|Scientific_Name) + (1|Plot), REML = TRUE, data = analysis_df_plus_grass)
 summary(m_final)
 
@@ -6203,14 +6332,14 @@ tibble(
 # ── Step 3: Variance partitioning ─────────────────────────────────────────────
 cat("\n=== 3. Variance partitioning (marginal R²) ===\n")
 
-pr2 <- partR2(m_full,
-              partvars = c("ht_sc", "ai_sc", "Rating_2", "Growth_2"),
-              R2_type  = "marginal",
-              nboot    = 1000,
-              CI       = 0.95,
-              data     = analysis_df_plus_forb_1)
+#pr2 <- partR2(m_full,
+#              partvars = c("ht_sc", "ai_sc", "Rating_2", #"Growth_2"),
+#              R2_type  = "marginal",
+#              nboot    = 1000,
+#             CI       = 0.95,
+#              data     = analysis_df_plus_forb_1)
 
-print(pr2)
+# print(pr2)
 
 
 # ── Step 4: Within-group models ───────────────────────────────────────────────
@@ -6313,6 +6442,59 @@ ggsave(here::here("figs/forb_model_effects.jpg"), width = 7, height = 3.5)
 
 
 ```
+
+#### Forb + Grass Fig
+```{r}
+library(tidyverse)
+library(ggeffects)
+library(patchwork)
+
+# ── Left panel: Grass allometry colored by PC2 ───────────────────────────────
+pred_veg_grass <- as.data.frame(ggpredict(m_final, terms = "Veg_Mass_ln [all]"))
+
+p_grass <- ggplot(analysis_df_plus_grass_ltd,
+                  aes(x = Veg_Mass_ln, y = total_fl_mass_ln, color = PC2)) +
+  geom_point(alpha = 0.4, size = 1.2) +
+  geom_line(data = pred_veg_grass,
+            aes(x = x, y = predicted),
+            color = "black", linewidth = 1, inherit.aes = FALSE) +
+  scale_color_viridis_c(name = "PC2", option = "viridis") +
+  labs(x = "ln(Vegetative mass)",
+       y = "ln(Reproductive mass)"
+      # , title = "Grasses"
+       ) +
+  theme_classic() +
+  theme(legend.position = "right",
+        plot.title = element_text(face = "italic"))
+
+# ── Right panel: Forb allometry colored by height ─────────────────────────────
+pred_veg_forb <- as.data.frame(ggpredict(m_h_full_REML, terms = "Veg_Mass_ln [all]"))
+
+p_forb <- ggplot(analysis_df_plus_forb_1,
+                 aes(x = Veg_Mass_ln, y = total_fl_mass_ln, color = ht_sc)) +
+  geom_point(alpha = 0.4, size = 1.2) +
+  geom_line(data = pred_veg_forb,
+            aes(x = x, y = predicted),
+            color = "black", linewidth = 1, inherit.aes = FALSE) +
+  scale_color_viridis_c(name = "Height\n(scaled)", option = "viridis") +
+  labs(x = "ln(Vegetative mass)",
+       y = "ln(Reproductive mass)",
+       # , title = "Forbs"
+       ) +
+  theme_classic() +
+  theme(legend.position = "right",
+        plot.title = element_text(face = "italic"))
+
+# ── Combine ───────────────────────────────────────────────────────────────────
+p_grass | p_forb +
+  plot_annotation(tag_levels = "A")
+
+ggsave(here::here("figs/combined_allometry.jpg"), width = 8, height = 4)
+
+
+
+```
+
 
 Make a graph of predicted values one panel is PC3 lines
 
